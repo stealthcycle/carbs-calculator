@@ -393,6 +393,24 @@
     nav[aria-label="Fueling Mode Tabs"] button svg { width: 1.2rem; height: 1.2rem; flex: none; }
     nav[aria-label="Fueling Mode Tabs"] button.bg-indigo-600, .dark nav[aria-label="Fueling Mode Tabs"] button.bg-indigo-600 { background: var(--banner) !important; color: #fff !important; }
     #mobile-summary { bottom: calc(0.75rem + env(safe-area-inset-bottom)) !important; }
+
+    /* How to use */
+    .howto { margin-top: 0.9rem; max-width: 60ch; }
+    .howto summary { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none; font-weight: 700; font-size: 0.85rem; color: #fff; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); }
+    .howto summary::-webkit-details-marker { display: none; }
+    .howto summary::after { content: "+"; font-weight: 700; }
+    .howto[open] summary::after { content: "\2013"; }
+    .howto-body { margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,.95); }
+    .howto-body ol { list-style: decimal; padding-left: 1.25rem; margin-top: 0.6rem; }
+    .howto-body li { margin: 0.35rem 0; }
+    .howto-body strong { color: #fff; }
+
+    /* Header buttons: two on one line */
+    .banner-actions { display: flex; flex-wrap: nowrap; gap: 0.5rem; }
+    .banner-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap; }
+    .banner-actions button svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    .howto-sign { font-weight: 700; }
+    .howto-body { margin-top: 0.9rem; max-width: 60ch; }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -405,9 +423,19 @@
         <h1>Fuel Planner</h1>
         <p>Gel batches, flask sizing and drink mix for long rides.</p>
         <div class="banner-actions no-print">
-          <button id="btn-theme-toggle" type="button">Light mode</button>
-          <button id="btn-reset-state" type="button">Reset</button>
-          <button id="btn-print-plan" type="button" class="primary">Print / PDF</button>
+          <button id="btn-howto" type="button" aria-expanded="false" aria-controls="howto-panel">How to use <span class="howto-sign" aria-hidden="true">+</span></button>
+          <button id="btn-theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode</button>
+        </div>
+        <div id="howto-panel" class="howto-body no-print" hidden>
+          <p>This app helps cyclists and endurance athletes plan homemade gels and carb drinks, so they can fuel properly for training and events.</p>
+          <ol>
+            <li><strong>Pick a tab.</strong> Gels for flask-ready gels, or Liquid for carb drinks in bottles. For drinks you can use a maltodextrin and fructose mix, or choose Sugar Water + Lemon: just table sugar and lemon, no special powders needed.</li>
+            <li><strong>Enter your ride.</strong> Set the ride duration and your target carbs per hour.</li>
+            <li><strong>Set the mix.</strong> Choose the maltodextrin-to-fructose ratio and, for gels, how thin or thick you want them.</li>
+            <li><strong>Add your containers.</strong> Set the number and size of your flasks or bottles. The app warns you if the batch won't fit.</li>
+            <li><strong>Check the forecast (optional).</strong> For hot rides the app suggests extra sodium, which you can add to the plan.</li>
+            <li><strong>Make it.</strong> Weigh out the quantities in the recipe, mix and fill. Print or save the plan to take with you.</li>
+          </ol>
         </div>
       </div>
     </header>
@@ -2824,13 +2852,12 @@
       }
 
       // Print Button
-      document.getElementById('btn-print-plan').addEventListener('click', () => window.print());
 
       // Dark Mode Toggle
       const themeToggleBtn = document.getElementById('btn-theme-toggle');
       themeToggleBtn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        themeToggleBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeToggleBtn.innerHTML = isDark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark mode';
       });
 
       // Initial Sync & Render
@@ -2965,6 +2992,17 @@
       head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
     });
   })();
+  </script>
+
+  <script>
+    // How to use: toggle panel; open by default on wide screens
+    (function () {
+      var btn = document.getElementById('btn-howto'), panel = document.getElementById('howto-panel');
+      if (!btn || !panel) return;
+      function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.howto-sign').textContent = open ? '\u2013' : '+'; }
+      btn.addEventListener('click', function () { set(panel.hidden); });
+      set(window.matchMedia('(min-width: 768px)').matches);
+    })();
   </script>
 </body>
 </html>

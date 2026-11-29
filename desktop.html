@@ -2843,13 +2843,13 @@
   </script>
 
   <script>
-    // How to use: toggle panel; open by default on wide screens
+    // How to use: toggle panel; closed by default
     (function () {
       var btn = document.getElementById('btn-howto'), panel = document.getElementById('howto-panel');
       if (!btn || !panel) return;
       function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.howto-sign').textContent = open ? '\u2013' : '+'; }
       btn.addEventListener('click', function () { set(panel.hidden); });
-      set(window.matchMedia('(min-width: 768px)').matches);
+      set(false);
     })();
   </script>
 </body>

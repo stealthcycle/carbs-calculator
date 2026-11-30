@@ -2,14 +2,11 @@
 <html lang="en" class="h-full dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4F36E0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Fuel Planner">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Endurance Fueling &amp; Drink Mix Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -17,11 +14,11 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['DM Sans', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
           borderRadius: { xl: '12px', '2xl': '16px', '3xl': '22px' },
           colors: {
-            indigo: { 50:'#F1EFFE',100:'#E3DFFD',200:'#C7BFFB',300:'#A89BF7',400:'#8B7BFF',500:'#6B55F0',600:'#4F36E0',700:'#3F2AB8',800:'#31208F',900:'#241769',950:'#150D40' },
+            indigo: { 50:'#EEF3FF',100:'#DCE6FF',200:'#B9CCFF',300:'#8CAAFB',400:'#6A8EF5',500:'#4A71EE',600:'#2F5BEA',700:'#2447C2',800:'#1D3797',900:'#172B72',950:'#0D1A47' },
           },
         },
       },
@@ -46,7 +43,6 @@
       cursor: pointer;
       height: 1.5rem;
       vertical-align: middle;
-      touch-action: pan-y;
     }
 
     input[type="range"]:focus {
@@ -119,6 +115,34 @@
       background: #4338ca;
       box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
     }
+    input[type="range"]:hover::-moz-range-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3), 0 2px 4px -2px rgba(79, 70, 229, 0.2);
+    }
+    input[type="range"]:active::-moz-range-thumb {
+      transform: scale(1.25);
+      background: #4338ca;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Disabled state */
+    input[type="range"]:disabled::-webkit-slider-thumb {
+      background: #94a3b8;
+      transform: none;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    input[type="range"]:disabled::-moz-range-thumb {
+      background: #94a3b8;
+      transform: none;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Prevent browser scroll/touch gestures from interrupting range drag */
+    input[type="range"] {
+      touch-action: none;
+    }
 
     .surface-card {
       background-color: #ffffff;
@@ -178,17 +202,12 @@
         box-shadow: none !important;
         break-inside: avoid;
       }
-      body.print-one > *:not(.print-chain) { display: none !important; }
-      body.print-one .print-chain > *:not(.print-chain):not(.print-target) { display: none !important; }
-      body.print-one .print-target { box-shadow: none !important; margin: 0 !important; }
-      .print-target, .print-target * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      @page { margin: 12mm; }
     }
 
     /* ===== Bright, illustrated restyle ===== */
     :root { --bg:#EEF1F7; --card:#FFFFFF; --sub:#F5F7FB; --line:#E1E6F0; --ink:#1B2236; --muted:#5D6783; --banner:#D9480F; }
     .dark { --bg:#0F1424; --card:#171D31; --sub:#1E2540; --line:#2A3354; --ink:#EEF1F8; --muted:#9AA4C0; --banner:#B53A08; }
-    body { background: var(--bg) !important; color: var(--ink); font-family: DM Sans, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    body { background: var(--bg) !important; color: var(--ink); font-family: Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
     .surface-card, .dark .surface-card { background-color: var(--card); border-color: var(--line); color: var(--ink); }
     .surface-card { box-shadow: 0 1px 2px rgba(20,30,60,.05), 0 12px 28px -16px rgba(20,30,60,.2); }
     .dark .surface-card { box-shadow: none; }
@@ -203,6 +222,7 @@
     .banner-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
     .banner-actions button { border-radius: 999px; padding: 0.5rem 1.1rem; font-size: 0.85rem; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.55); cursor: pointer; transition: background .15s; }
     .banner-actions button:hover { background: rgba(255,255,255,.26); }
+    .banner-actions button.primary { background: #fff; color: #A8360B; border-color: #fff; }
     .banner-art { width: 280px; height: auto; flex: none; }
     @media (max-width: 760px) { .banner-art { display: none; } header.banner { padding: 1.4rem; } }
 
@@ -211,17 +231,34 @@
     nav[aria-label="Fueling Mode Tabs"] button { border-radius: 999px !important; font-size: 0.95rem !important; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; box-shadow: none !important; }
     nav[aria-label="Fueling Mode Tabs"] svg { width: 1.2rem; height: 1.2rem; }
 
+    /* Icon badges: solid colour circles, colour-coded by panel */
+    div.w-10.h-10.rounded-xl { width: 2.9rem !important; height: 2.9rem !important; border-radius: 50% !important; border: 0 !important; color: #fff !important; }
+    div.w-10.h-10[class*="bg-indigo-50"] { background: #2F5BEA !important; }
+    div.w-10.h-10[class*="bg-emerald-50"] { background: #14935F !important; }
+    div.w-10.h-10[class*="bg-purple-50"] { background: #7A4FD6 !important; }
+    div.w-10.h-10[class*="bg-amber-50"] { background: #E89A0C !important; }
+    div.w-10.h-10 svg { width: 1.45rem !important; height: 1.45rem !important; }
+    h2 { font-size: 1.05rem !important; font-weight: 700; }
+    .hrow { display: flex; align-items: center; gap: 0.7rem; }
+    .hico { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #2F5BEA; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .hico svg { width: 1.25rem; height: 1.25rem; }
+
+    section.border-2, div.border-2.surface-card { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+    section.border-2 > div:first-child, div.border-2.surface-card > div:first-child { border: 0 !important; padding: 0 0.25rem 0.25rem !important; }
+    section.border-2 > div:first-child > span:first-child, div.border-2.surface-card > div:first-child > span:first-child { font-size: 1.5rem; font-weight: 700; color: var(--ink) !important; }
+    section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card { padding: 1.4rem !important; }
+
     /* Result tiles: each quantity gets its own colour and icon */
     div.surface-subtle:has([data-kpi]) { background: transparent !important; border: 0 !important; padding: 0 !important; }
     [data-kpi] { border: 0 !important; border-radius: 18px !important; padding: 1.1rem 1.2rem !important; box-shadow: none !important; }
     [data-kpi] > div:first-child { display: flex; align-items: center; gap: 0.45rem; color: var(--muted) !important; font-size: 0.85rem; font-weight: 600; }
     [data-kpi] > div:first-child::before { content: ""; width: 1.25rem; height: 1.25rem; background: var(--k); flex: none; }
     [data-kpi] .text-2xl { color: var(--k) !important; font-size: 2.4rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
-    [data-kpi="volume"] { --k: #4F36E0; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
+    [data-kpi="volume"] { --k: #2F5BEA; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
     [data-kpi="volume"] > div:first-child::before { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z'/></svg>") center/contain no-repeat; }
-    [data-kpi="carbs"] { --k: #F2543D; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
+    [data-kpi="carbs"] { --k: #E8590C; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
     [data-kpi="carbs"] > div:first-child::before { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 2 4 14h7l-1 8 9-12h-7z'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 2 4 14h7l-1 8 9-12h-7z'/></svg>") center/contain no-repeat; }
-    [data-kpi="time"] { --k: #0E9AA7; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
+    [data-kpi="time"] { --k: #7A4FD6; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
     [data-kpi="time"] > div:first-child::before { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.5 2'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.5 2'/></svg>") center/contain no-repeat; }
     [data-kpi="rate"] { --k: #14935F; background: color-mix(in srgb, var(--k) 9%, var(--card)) !important; }
     [data-kpi="rate"] > div:first-child::before { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17a8 8 0 1 1 16 0'/><path d='M12 17l4-5'/></svg>") center/contain no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17a8 8 0 1 1 16 0'/><path d='M12 17l4-5'/></svg>") center/contain no-repeat; }
@@ -229,10 +266,11 @@
     /* Controls */
     input[type="text"], input[type="number"], input[type="date"], select { background-color: var(--card) !important; border-color: #C5CDE0 !important; color: var(--ink); border-radius: 12px !important; }
     .dark input, .dark select { border-color: var(--line) !important; }
-    input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid rgba(79,54,224,.45); outline-offset: 2px; }
-    input[type="range"], input[type="checkbox"] { accent-color: #4F36E0; }
+    input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid rgba(47,91,234,.45); outline-offset: 2px; }
+    input[type="range"], input[type="checkbox"] { accent-color: #2F5BEA; }
     button.bg-indigo-600, button.bg-amber-500 { border-radius: 999px !important; font-weight: 600; }
     button.surface-subtle.border { border-radius: 999px !important; }
+    button.text-rose-600 { color: #C2410C !important; }
 
     /* Tables */
     table thead tr { background: var(--sub); }
@@ -241,99 +279,24 @@
     table tbody td { padding-top: 0.85rem; padding-bottom: 0.85rem; }
     table tbody td:first-child { font-weight: 600; padding-left: 1rem; }
     .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--line) !important; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
     /* Smooth drag sliders paired with each stepper field */
     .smooth-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 1.6rem; margin: 0.35rem 0 0; background: transparent; cursor: pointer; touch-action: pan-y; }
-    .smooth-range:focus-visible { outline: 3px solid rgba(79,54,224,.45); outline-offset: 2px; border-radius: 999px; }
-    .smooth-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, #4F36E0 var(--p, 0%), var(--line) var(--p, 0%)); }
-    .smooth-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #4F36E0; border: 3px solid var(--card); box-shadow: 0 0 0 1px #4F36E0, 0 2px 6px rgba(20,30,60,.3); transition: transform .12s; }
+    .smooth-range:focus-visible { outline: 3px solid rgba(47,91,234,.45); outline-offset: 2px; border-radius: 999px; }
+    .smooth-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, #2F5BEA var(--p, 0%), var(--line) var(--p, 0%)); }
+    .smooth-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #2F5BEA; border: 3px solid var(--card); box-shadow: 0 0 0 1px #2F5BEA, 0 2px 6px rgba(20,30,60,.3); transition: transform .12s; }
     .smooth-range:active::-webkit-slider-thumb { transform: scale(1.15); }
-
-    /* ===== Mobile pass ===== */
-    #mobile-summary { display: none; }
-    @media (max-width: 767px) {
-      body { padding-bottom: 5.5rem; }
-      .text-\[10px\] { font-size: 0.75rem !important; }
-      .text-\[11px\] { font-size: 0.8rem !important; }
-      .text-xs { font-size: 0.82rem !important; }
-      input[type="text"], input[type="number"], input[type="date"], select { font-size: 16px !important; min-height: 2.75rem; }
-      #btn-add-flask, #btn-remove-flask, #btn-liq-add-bottle, #btn-liq-remove-bottle { width: 2.75rem !important; height: 2.75rem !important; font-size: 1.1rem !important; }
-      #btn-clear-flasks { min-height: 2.75rem; padding: 0 0.9rem !important; }
-      .stepper-wrap .stepper-btns { opacity: 1 !important; pointer-events: auto !important; right: 0.25rem; }
-      .stepper-btns button { min-width: 2.1rem; min-height: 1.35rem; font-size: 0.8rem !important; }
-      nav[aria-label="Fueling Mode Tabs"] button { padding: 0.8rem 0.5rem !important; font-size: 0.85rem !important; }
-      nav[aria-label="Fueling Mode Tabs"] svg { display: none; }
-      .banner-actions button { flex: 1 1 auto; min-height: 2.6rem; }
-      input[type="range"] { height: 2.75rem; }
-      .smooth-range { margin-top: 0.15rem; }
-      div.grid:has(> [data-kpi]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.6rem !important; }
-      [data-kpi] { padding: 0.85rem 0.9rem !important; }
-      [data-kpi] .text-2xl { font-size: 1.8rem; }
-      #mobile-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(20,30,60,.25); padding: 0.55rem 0.9rem calc(0.55rem + env(safe-area-inset-bottom)); }
-      #mobile-summary div { min-width: 0; }
-      #mobile-summary small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-      #mobile-summary strong { display: block; font-size: 1.15rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      #mobile-summary div:nth-child(1) strong { color: #4F36E0; } #mobile-summary div:nth-child(2) strong { color: #F2543D; } #mobile-summary div:nth-child(3) strong { color: #0E9AA7; }
-    }
-
-    /* ===== Phone app layout ===== */
-    :root { --bg:#F3F2FA; --card:#FFFFFF; --sub:#F6F5FC; --line:#E5E3F2; --ink:#1A1633; --muted:#645F85; --banner:#4F36E0; }
-    .dark { --bg:#0E0C1F; --card:#181533; --sub:#201C42; --line:#2D2958; --ink:#EFEDFB; --muted:#A39FC6; --banner:#3B2AA8; }
-    body { font-family: 'DM Sans', system-ui, sans-serif; padding-bottom: 10rem !important; }
-    body > div.max-w-7xl { max-width: 30rem; padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem 0; }
-    #gel-tab-panel:not(.hidden), #liquid-tab-panel:not(.hidden) { display: flex; flex-direction: column; gap: 1rem; margin: 0 !important; }
-    #gel-tab-panel.hidden, #liquid-tab-panel.hidden { display: none !important; }
-    #gel-tab-panel > *, #liquid-tab-panel > * { margin: 0 !important; }
-    #gel-tab-panel > section[aria-label="Gel Fueling Inputs"], #liquid-tab-panel > div.border-2 { order: 1; }
-    #gel-tab-panel > section[aria-label="Gel Batch Recipe"], #liquid-tab-panel > div.print-card { order: 2; }
-    #gel-tab-panel > section[aria-label^="Road Weather"], #liquid-tab-panel > div[aria-label*="Weather"] { order: 3; }
-    .surface-card { border-radius: 24px !important; }
-
-    /* Header card */
-    header.banner { border-radius: 28px; padding: 1.25rem 1.25rem 1.1rem; display: block; background: var(--banner); }
-    .banner-art { display: none !important; }
-    .app-mark { width: 2.4rem; height: 2.4rem; border-radius: 12px; background: rgba(255,255,255,.18); display: grid; place-items: center; margin-bottom: 0.9rem; }
-    .app-mark svg { width: 1.3rem; height: 1.3rem; }
-    .banner h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; max-width: none; }
-    .banner p { font-size: 0.92rem; margin-top: 0.3rem; }
-    .banner-actions { margin-top: 1rem; gap: 0.4rem; }
-    .banner-actions button { flex: 1 1 0; padding: 0.55rem 0.4rem; font-size: 0.8rem; }
-
-    /* Floating summary above the nav */
-    #mobile-summary { display: grid !important; left: 50% !important; right: auto !important; bottom: calc(4.4rem + env(safe-area-inset-bottom)) !important; width: min(calc(100% - 1.5rem), 28.5rem); transform: translateX(-50%); border: 1px solid var(--line); border-radius: 20px; padding: 0.6rem 1rem !important; box-shadow: 0 10px 30px -10px rgba(30,20,90,.35); }
-
-    /* Collapsible input panels */
-    .collapsible-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .collapsible-head::after { content: ""; width: 0.55rem; height: 0.55rem; margin-left: auto; flex: none; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
-    .is-collapsed > .collapsible-head::after { transform: rotate(-45deg); }
-    .is-collapsed > :not(:first-child) { display: none !important; }
-
-    /* Fields */
-    input[type="text"], input[type="number"], input[type="date"], select { border-radius: 14px !important; background-color: var(--sub) !important; border-color: var(--line) !important; min-height: 3rem; font-weight: 600; }
-    .compact-field-label { font-weight: 600; color: var(--muted) !important; }
-    .surface-subtle { border-radius: 18px !important; }
-
-    /* Results hero */
-    [data-kpi] { border-radius: 22px !important; }
-    [data-kpi] .text-2xl { font-size: 2rem !important; letter-spacing: -0.02em; }
-    table { font-size: 0.9rem; }
-    table thead th { font-size: 0.75rem; }
-    h2 { font-size: 1.1rem !important; letter-spacing: -0.01em; }
-    section.border-2 > div:first-child > span:first-child { font-size: 1.3rem; }
-    details { border-radius: 16px; }
-
-    /* ===== Tab switch moved to the top ===== */
-    body { padding-bottom: 6.5rem !important; }
-    body > div.max-w-7xl { display: flex; flex-direction: column; gap: 1rem; }
-    body > div.max-w-7xl > * { margin: 0 !important; }
-    nav[aria-label="Fueling Mode Tabs"] { order: -2; position: sticky !important; top: calc(0.5rem + env(safe-area-inset-top)); left: auto !important; bottom: auto !important; transform: none !important; width: auto; z-index: 50; background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 20px !important; padding: 0.3rem !important; gap: 0.3rem !important; box-shadow: 0 0 0 0.6rem var(--bg) !important; }
-    header.banner { order: -1; }
-    nav[aria-label="Fueling Mode Tabs"] button { flex-direction: row !important; justify-content: center; gap: 0.5rem !important; font-size: 0.85rem !important; font-weight: 600; padding: 0.7rem 0.4rem !important; border-radius: 15px !important; }
-    nav[aria-label="Fueling Mode Tabs"] button svg { width: 1.2rem; height: 1.2rem; flex: none; }
-    nav[aria-label="Fueling Mode Tabs"] button.bg-indigo-600, .dark nav[aria-label="Fueling Mode Tabs"] button.bg-indigo-600 { background: var(--banner) !important; color: #fff !important; }
-    #mobile-summary { bottom: calc(0.75rem + env(safe-area-inset-bottom)) !important; }
+    .smooth-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--line); }
+    .smooth-range::-moz-range-progress { height: 6px; border-radius: 999px; background: #2F5BEA; }
+    .smooth-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #2F5BEA; border: 3px solid var(--card); box-shadow: 0 0 0 1px #2F5BEA; }
 
     /* How to use */
+    .howto { margin-top: 0.9rem; max-width: 60ch; }
+    .howto summary { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none; font-weight: 700; font-size: 0.85rem; color: #fff; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); }
+    .howto summary::-webkit-details-marker { display: none; }
+    .howto summary::after { content: "+"; font-weight: 700; }
+    .howto[open] summary::after { content: "\2013"; }
     .howto-body { margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,.95); }
     .howto-body ol { list-style: decimal; padding-left: 1.25rem; margin-top: 0.6rem; }
     .howto-body li { margin: 0.35rem 0; }
@@ -351,8 +314,8 @@
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
     .chip { flex: 1 1 0; min-width: 4.2rem; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 0.5rem 0.5rem; font-size: 0.85rem; font-weight: 700; line-height: 1.15; cursor: pointer; text-align: center; transition: background .12s, border-color .12s; }
     .chip small { display: block; margin-top: 0.1rem; font-size: 0.68rem; font-weight: 500; color: var(--muted); }
-    .chip:hover { border-color: #4F36E0; }
-    .chip.on { background: #4F36E0; border-color: #4F36E0; color: #fff; }
+    .chip:hover { border-color: #2F5BEA; }
+    .chip.on { background: #2F5BEA; border-color: #2F5BEA; color: #fff; }
     .chip.on small { color: rgba(255,255,255,.85); }
     #gel-tab-panel:not(.hidden), #liquid-tab-panel:not(.hidden) { display: flex; flex-direction: column; gap: 1.25rem; margin: 0 !important; }
     #gel-tab-panel > *, #liquid-tab-panel > * { margin: 0 !important; }
@@ -362,43 +325,12 @@
     #liquid-tab-panel > div.print-card { order: 3; }
     #liquid-tab-panel > div[aria-label*="Weather"] { order: 2; }
     #liquid-tab-panel > div.border-2 { order: 1; }
-
-    /* Desktop wide layout & compact weather helper inside mix cards */
-    @media (min-width: 768px) {
-      body { padding-bottom: 2rem !important; }
-      body > div.max-w-7xl { max-width: 80rem !important; padding: 1.5rem 2rem !important; }
-      #mobile-summary { display: none !important; }
-      #gel-tab-panel:not(.hidden), #liquid-tab-panel:not(.hidden) { gap: 1.5rem; }
-    }
-    .mix-wx-box {
-      border-radius: 14px;
-    }
-    .mix-wx-box details {
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-    }
-    .mix-wx-box summary {
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-    }
-    .mix-wx-grid {
-      margin-top: 0.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-    }
-    .mix-wx-rec {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    @media print {
+      body.print-one > *:not(.print-chain) { display: none !important; }
+      body.print-one .print-chain > *:not(.print-chain):not(.print-target) { display: none !important; }
+      body.print-one .print-target { box-shadow: none !important; margin: 0 !important; }
+      .print-target, .print-target * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { margin: 12mm; }
     }
 
     /* ===== Master card for the three input cards ===== */
@@ -407,6 +339,7 @@
     section.border-2 > div:first-child, div.border-2.surface-card > div:first-child { border: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 0 0.15rem 0.9rem !important; margin-bottom: 0.25rem; }
     section.border-2 > div:first-child > span:first-child, div.border-2.surface-card > div:first-child > span:first-child { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
     section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 20px !important; box-shadow: none !important; padding: 1.1rem !important; }
+    @media (min-width: 1024px) { section.border-2 .grid > .surface-card:not(:first-child), div.border-2.surface-card .grid > .surface-card:not(:first-child) { border-left: 1px solid var(--line) !important; } }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -415,9 +348,8 @@
     <!-- Header & Top Controls -->
     <header class="banner print-card">
       <div class="banner-text">
-        <div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.5"/></svg></div>
-        <h1>Fuel Planner</h1>
-        <p>Gel batches, flask sizing and drink mix for long rides.</p>
+        <h1>Endurance Fueling &amp; Drink Mix Calculator</h1>
+        <p>Plan carbohydrate batches, flask and bottle allocations, electrolytes, and ride hydration pacing.</p>
         <div class="banner-actions no-print">
           <button id="btn-howto" type="button" aria-expanded="false" aria-controls="howto-panel">How to use <span class="howto-sign" aria-hidden="true">+</span></button>
           <button id="btn-theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode</button>
@@ -434,6 +366,15 @@
           </ol>
         </div>
       </div>
+      <svg class="banner-art" viewBox="0 0 280 150" aria-hidden="true" fill="none">
+        <path d="M8 134h264" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="252" cy="26" r="13" fill="#FFD27A"/>
+        <rect x="40" y="48" width="44" height="86" rx="14" fill="#fff"/><rect x="52" y="28" width="20" height="20" rx="5" fill="#3A1204"/>
+        <rect x="40" y="80" width="44" height="26" fill="#FFB38A"/>
+        <rect x="118" y="62" width="52" height="72" rx="13" fill="#fff"/><rect x="136" y="42" width="16" height="22" rx="4" fill="#3A1204"/>
+        <path d="M118 96h52v25a13 13 0 0 1-13 13h-26a13 13 0 0 1-13-13z" fill="#FFB38A"/>
+        <g transform="rotate(-12 215 92)"><rect x="190" y="50" width="52" height="84" rx="7" fill="#fff"/><rect x="190" y="50" width="52" height="11" rx="4" fill="#FFB38A"/><rect x="190" y="123" width="52" height="11" rx="4" fill="#FFB38A"/><path d="M219 70l-12 19h10l-3 17 14-21h-10z" fill="#D9480F"/></g>
+      </svg>
     </header>
 
     <!-- Primary Tab Switcher -->
@@ -462,6 +403,130 @@
 
     <!-- ==================== GEL TAB CONTENT ==================== -->
     <main id="gel-tab-panel" class="space-y-5">
+      <!-- Weather placed above Gel Batch Inputs -->
+      <section aria-label="Road Weather & Sodium" class="surface-card rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/90 space-y-3.5 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="weather-condition-icon" class="w-10 h-10 rounded-xl bg-amber-50/80 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="5" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="5" y2="12" />
+                <line x1="19" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+                <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="16.95" y2="7.05" />
+                <line x1="7.05" y1="16.95" x2="4.93" y2="19.07" />
+              </svg>
+            </div>
+            <div class="min-w-0 space-y-0.5 leading-snug">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold tracking-tight">Weather</h2>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                Now <strong id="weather-current-temp" class="text-slate-900 dark:text-white font-bold">21°C</strong> · <span id="weather-condition-label" class="font-medium text-amber-700 dark:text-amber-300">Light Rain</span> · Min <strong id="weather-min-temp" class="font-semibold">18°C</strong> / Max <strong id="weather-max-temp" class="font-semibold">25°C</strong>
+              </p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                <span id="weather-location-label">Location not set</span> · Updated <span id="weather-updated-time">–</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 no-print shrink-0">
+            <button
+              id="btn-refresh-weather"
+              type="button"
+              class="px-3 py-1.5 rounded-xl border surface-subtle text-xs font-semibold hover:border-amber-400 transition cursor-pointer whitespace-nowrap"
+            >
+              Update forecast
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <label for="weather-input-date" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Ride Date (Predicted Weather)
+            </label>
+            <input
+              id="weather-input-date"
+              type="date"
+              class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+            />
+          </div>
+
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <span class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Predicted Temp &amp; Humidity
+            </span>
+            <div class="h-8 flex items-center justify-between gap-2 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 text-xs font-bold tabular-nums">
+              <span id="weather-temp-readout">21 °C (Now)</span>
+              <span class="text-slate-300 dark:text-slate-600">|</span>
+              <span id="weather-humidity-readout">88% RH</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <label for="weather-select-effort" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Effort / Intensity
+            </label>
+            <select
+              id="weather-select-effort"
+              class="w-full h-8 pr-7 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+            >
+              <option value="easy" selected>Zone 2 · Endurance</option>
+              <option value="moderate">Zone 3 · Tempo</option>
+              <option value="hard">Zone 4+ · Threshold</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl surface-subtle border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div class="space-y-0.5 text-xs">
+            <div id="weather-recommendation-text" class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">
+              Recommended sodium: 500 mg/h (~1,750 mg over 3.50 h)
+            </div>
+            <p id="weather-guidance-sub" class="text-[11px] text-slate-500 dark:text-slate-400">
+              Enables and sets your active sodium target automatically.
+            </p>
+          </div>
+          <button
+            id="btn-apply-weather-sodium"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 no-print"
+          >
+            Apply Sodium to Plan
+          </button>
+        </div>
+
+        <details class="rounded-xl surface-subtle border px-3.5 py-2 text-xs">
+          <summary class="font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            Pacing, Heat &amp; Mixing Notes (Cadence every 15–20 min · Scale sodium in heat · Dissolve powders/sugar in warm water first)
+          </summary>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px]">
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Steady Intake Cadence</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Take a sip or flask squeeze every <strong>15–20 minutes</strong> rather than waiting until fatigue sets in.
+              </p>
+            </div>
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Heat &amp; Sodium Scaling</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Warm weather raises sweat sodium losses. Pair higher carb rates (&gt;70 g/h) with dual-source carbs and steady fluid.
+              </p>
+            </div>
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Sugar Water + Lemon Tip</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Dissolve sucrose in ~150–200 ml warm water first, then top up with cold water and lemon juice to balance sweetness.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+
       <!-- Unified Gel Input Container -->
       <section aria-label="Gel Fueling Inputs" class="surface-card rounded-3xl p-4 sm:p-6 border-2 border-indigo-500/30 dark:border-indigo-400/30 shadow-md space-y-4 print-card">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100 dark:border-indigo-900/60">
@@ -680,114 +745,49 @@
                 <span id="gel-ratio-pill-bold" class="font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">1.00 : 0.80</span>
               </div>
 
-              <!-- Forecast & effort options placed before sodium recommendation and apply control -->
-              <div class="mix-wx-box p-2.5 rounded-xl surface-subtle border space-y-1.5">
-                <details>
-                  <summary class="text-slate-700 dark:text-slate-200">Forecast &amp; effort options</summary>
-                  <div class="mix-wx-grid">
-                    <div>
-                      <label for="weather-input-date" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-0.5">
-                        Ride Date
-                      </label>
-                      <input
-                        id="weather-input-date"
-                        type="date"
-                        class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
-                      />
-                    </div>
-                    <div>
-                      <label for="weather-select-effort" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-0.5">
-                        Effort / Intensity
-                      </label>
-                      <select
-                        id="weather-select-effort"
-                        class="w-full h-8 pr-6 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
-                      >
-                        <option value="easy" selected>Zone 2 · Endurance</option>
-                        <option value="moderate">Zone 3 · Tempo</option>
-                        <option value="hard">Zone 4+ · Threshold</option>
-                      </select>
-                    </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-xl surface-subtle border space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="gel-input-sodium" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
+                      Sodium (mg/h)
+                    </label>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
+                      <input id="gel-toggle-sodium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
+                      <span>Use</span>
+                    </label>
                   </div>
-                  <div class="mt-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 tabular-nums">
-                    <span>
-                      Now <strong id="weather-current-temp">21°C</strong> · <span id="weather-condition-label">Light Rain</span> · <span id="weather-temp-readout">21 °C (Now)</span> · <span id="weather-humidity-readout">88% RH</span> · Min <strong id="weather-min-temp">18°C</strong> / Max <strong id="weather-max-temp">25°C</strong>
-                    </span>
-                    <button
-                      id="btn-refresh-weather"
-                      type="button"
-                      class="font-bold text-indigo-600 dark:text-indigo-400 underline cursor-pointer no-print"
-                    >
-                      Update (<span id="weather-updated-time">–</span>)
-                    </button>
-                  </div>
-                  <div class="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                    <span id="weather-location-label">Location not set</span>
-                  </div>
-                </details>
-
-                <div class="mix-wx-rec">
-                  <div class="min-w-0">
-                    <div id="weather-recommendation-text" class="text-[11px] font-bold text-slate-800 dark:text-slate-100 tabular-nums">
-                      Recommended sodium: 350 mg/h (~1,050 mg over 3.00 h)
-                    </div>
-                    <p id="weather-guidance-sub" class="text-[10px] text-slate-500 dark:text-slate-400">
-                      Apply to enable and set active sodium target.
-                    </p>
-                  </div>
-                  <button
-                    id="btn-apply-weather-sodium"
-                    type="button"
-                    class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 no-print"
-                  >
-                    Apply Sodium
-                  </button>
+                  <input
+                    id="gel-input-sodium"
+                    type="number"
+                    min="0"
+                    max="3000"
+                    step="25"
+                    value="400"
+                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                  <p id="gel-sodium-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Sodium disabled</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1 min-w-0">
-                    <div class="flex items-center justify-between gap-1">
-                      <label for="gel-input-sodium" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                        Sodium (mg/h)
-                      </label>
-                      <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                        <input id="gel-toggle-sodium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                        <span>Use</span>
-                      </label>
-                    </div>
-                    <input
-                      id="gel-input-sodium"
-                      type="number"
-                      min="0"
-                      max="3000"
-                      step="25"
-                      value="400"
-                      class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                    />
-                    <p id="gel-sodium-hint" class="text-[10px] text-slate-500 dark:text-slate-400">Sodium disabled</p>
+                <div class="p-2.5 rounded-xl surface-subtle border space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="gel-input-potassium" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
+                      Potassium (mg/h)
+                    </label>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
+                      <input id="gel-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
+                      <span>Use</span>
+                    </label>
                   </div>
-
-                  <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1 min-w-0">
-                    <div class="flex items-center justify-between gap-1">
-                      <label for="gel-input-potassium" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                        Potassium (mg/h)
-                      </label>
-                      <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                        <input id="gel-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                        <span>Use</span>
-                      </label>
-                    </div>
-                    <input
-                      id="gel-input-potassium"
-                      type="number"
-                      min="0"
-                      max="2000"
-                      step="25"
-                      value="200"
-                      class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                    />
-                    <p id="gel-potassium-hint" class="text-[10px] text-slate-500 dark:text-slate-400">Potassium disabled</p>
-                  </div>
+                  <input
+                    id="gel-input-potassium"
+                    type="number"
+                    min="0"
+                    max="2000"
+                    step="25"
+                    value="200"
+                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                  <p id="gel-potassium-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Potassium disabled</p>
                 </div>
               </div>
 
@@ -936,36 +936,134 @@
           </table>
         </div>
       </section>
-
-      <details class="surface-card rounded-2xl border px-4 py-3 text-xs print-card">
-        <summary class="font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
-          Pacing, Heat &amp; Mixing Notes (Cadence every 15–20 min · Scale sodium in heat · Dissolve powders/sugar in warm water first)
-        </summary>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px]">
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Steady Intake Cadence</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Take a sip or flask squeeze every <strong>15–20 minutes</strong> rather than waiting until fatigue sets in.
-            </p>
-          </div>
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Heat &amp; Sodium Scaling</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Warm weather raises sweat sodium losses. Pair higher carb rates (&gt;70 g/h) with dual-source carbs and steady fluid.
-            </p>
-          </div>
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Sugar Water + Lemon Tip</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Dissolve sucrose in ~150–200 ml warm water first, then top up with cold water and lemon juice to balance sweetness.
-            </p>
-          </div>
-        </div>
-      </details>
     </main>
 
     <!-- ==================== LIQUID CARBS TAB CONTENT ==================== -->
     <section id="liquid-tab-panel" aria-label="Liquid Carbs Calculator" class="hidden space-y-5">
+      <!-- Road Weather & Sodium placed above Liquid Ride & Bottle Inputs -->
+      <div aria-label="Liquid Road Weather & Sodium" class="surface-card rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/90 space-y-3.5 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div data-weather-icon class="w-10 h-10 rounded-xl bg-amber-50/80 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="5" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="5" y2="12" />
+                <line x1="19" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+                <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="16.95" y2="7.05" />
+                <line x1="7.05" y1="16.95" x2="4.93" y2="19.07" />
+              </svg>
+            </div>
+            <div class="min-w-0 space-y-0.5 leading-snug">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold tracking-tight">Weather</h2>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                Now <strong data-weather-current class="text-slate-900 dark:text-white font-bold">21°C</strong> · <span data-weather-condition class="font-medium text-amber-700 dark:text-amber-300">Light Rain</span> · Min <strong data-weather-min class="font-semibold">18°C</strong> / Max <strong data-weather-max class="font-semibold">25°C</strong>
+              </p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                <span data-weather-location>Location not set</span> · Updated <span data-weather-updated>–</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 no-print shrink-0">
+            <button
+              data-weather-refresh
+              type="button"
+              class="px-3 py-1.5 rounded-xl border surface-subtle text-xs font-semibold hover:border-amber-400 transition cursor-pointer whitespace-nowrap"
+            >
+              Update forecast
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <label for="liq-weather-input-date" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Ride Date (Predicted Weather)
+            </label>
+            <input
+              id="liq-weather-input-date"
+              type="date"
+              class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+            />
+          </div>
+
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <span class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Predicted Temp &amp; Humidity
+            </span>
+            <div class="h-8 flex items-center justify-between gap-2 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 text-xs font-bold tabular-nums">
+              <span data-weather-temp>21 °C (Now)</span>
+              <span class="text-slate-300 dark:text-slate-600">|</span>
+              <span data-weather-humidity>88% RH</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl surface-subtle border space-y-1">
+            <label for="liq-weather-select-effort" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Effort / Intensity
+            </label>
+            <select
+              id="liq-weather-select-effort"
+              class="w-full h-8 pr-7 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+            >
+              <option value="easy" selected>Zone 2 · Endurance</option>
+              <option value="moderate">Zone 3 · Tempo</option>
+              <option value="hard">Zone 4+ · Threshold</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded-xl surface-subtle border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div class="space-y-0.5 text-xs">
+            <div data-weather-recommendation class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">
+              Recommended sodium: 500 mg/h (~1,500 mg over 3.00 h)
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Enables and sets your Liquid Carbs sodium target automatically.
+            </p>
+          </div>
+          <button
+            id="btn-liq-apply-weather-sodium"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 no-print"
+          >
+            Apply Sodium to Drink Mix
+          </button>
+        </div>
+
+        <details class="rounded-xl surface-subtle border px-3.5 py-2 text-xs">
+          <summary class="font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            Pacing, Heat &amp; Mixing Notes (Sip every 15–20 min · Scale sodium in heat · Dissolve sugar in warm water first)
+          </summary>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px]">
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Steady Intake Cadence</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Take a sip every <strong>15–20 minutes</strong> rather than waiting until fatigue sets in, keeping gut absorption steady.
+              </p>
+            </div>
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Heat &amp; Sodium Scaling</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Warm conditions increase sweat sodium losses. Pair higher carb rates (&gt;70 g/h) with dual-source carbs and steady fluid.
+              </p>
+            </div>
+            <div class="space-y-0.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">Sugar Water + Lemon Tip</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Dissolve sucrose in ~150–200 ml warm water first so it clears completely, then add cold water and lemon juice.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+
       <!-- Unified Liquid Input Container -->
       <div class="surface-card rounded-3xl p-4 sm:p-6 border-2 border-indigo-500/30 dark:border-indigo-400/30 shadow-md space-y-4 print-card">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100 dark:border-indigo-900/60">
@@ -1218,112 +1316,47 @@
                 </div>
               </div>
 
-              <!-- Forecast & effort options placed before sodium recommendation and apply control -->
-              <div class="mix-wx-box p-2.5 rounded-xl surface-subtle border space-y-1.5">
-                <details>
-                  <summary class="text-slate-700 dark:text-slate-200">Forecast &amp; effort options</summary>
-                  <div class="mix-wx-grid">
-                    <div>
-                      <label for="liq-weather-input-date" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-0.5">
-                        Ride Date
-                      </label>
-                      <input
-                        id="liq-weather-input-date"
-                        type="date"
-                        class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
-                      />
-                    </div>
-                    <div>
-                      <label for="liq-weather-select-effort" class="compact-field-label text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-0.5">
-                        Effort / Intensity
-                      </label>
-                      <select
-                        id="liq-weather-select-effort"
-                        class="w-full h-8 pr-6 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
-                      >
-                        <option value="easy" selected>Zone 2 · Endurance</option>
-                        <option value="moderate">Zone 3 · Tempo</option>
-                        <option value="hard">Zone 4+ · Threshold</option>
-                      </select>
-                    </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch">
+                <div class="p-2.5 rounded-xl surface-subtle border flex flex-col justify-between gap-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="liq-input-sodium-hr" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
+                      Sodium (mg/h)
+                    </label>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
+                      <input id="liq-toggle-sodium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
+                      <span>Use</span>
+                    </label>
                   </div>
-                  <div class="mt-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 tabular-nums">
-                    <span>
-                      Now <strong data-weather-current>21°C</strong> · <span data-weather-condition>Light Rain</span> · <span data-weather-temp>21 °C (Now)</span> · <span data-weather-humidity>88% RH</span> · Min <strong data-weather-min>18°C</strong> / Max <strong data-weather-max>25°C</strong>
-                    </span>
-                    <button
-                      data-weather-refresh
-                      type="button"
-                      class="font-bold text-indigo-600 dark:text-indigo-400 underline cursor-pointer no-print"
-                    >
-                      Update (<span data-weather-updated>–</span>)
-                    </button>
-                  </div>
-                  <div class="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                    <span data-weather-location>Location not set</span>
-                  </div>
-                </details>
-
-                <div class="mix-wx-rec">
-                  <div class="min-w-0">
-                    <div data-weather-recommendation class="text-[11px] font-bold text-slate-800 dark:text-slate-100 tabular-nums">
-                      Recommended sodium: 350 mg/h (~1,050 mg over 3.00 h)
-                    </div>
-                    <p class="text-[10px] text-slate-500 dark:text-slate-400">
-                      Apply to enable and set drink sodium target.
-                    </p>
-                  </div>
-                  <button
-                    id="btn-liq-apply-weather-sodium"
-                    type="button"
-                    class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 no-print"
-                  >
-                    Apply Sodium
-                  </button>
+                  <input
+                    id="liq-input-sodium-hr"
+                    type="number"
+                    min="0"
+                    max="3000"
+                    step="25"
+                    value="500"
+                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-stretch">
-                  <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-1 min-w-0">
-                    <div class="flex items-center justify-between gap-1">
-                      <label for="liq-input-sodium-hr" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                        Sodium (mg/h)
-                      </label>
-                      <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                        <input id="liq-toggle-sodium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                        <span>Use</span>
-                      </label>
-                    </div>
-                    <input
-                      id="liq-input-sodium-hr"
-                      type="number"
-                      min="0"
-                      max="3000"
-                      step="25"
-                      value="500"
-                      class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                    />
+                <div class="p-2.5 rounded-xl surface-subtle border flex flex-col justify-between gap-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="liq-input-potassium-hr" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
+                      Potassium (mg/h)
+                    </label>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
+                      <input id="liq-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
+                      <span>Use</span>
+                    </label>
                   </div>
-
-                  <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between gap-1 min-w-0">
-                    <div class="flex items-center justify-between gap-1">
-                      <label for="liq-input-potassium-hr" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                        Potassium (mg/h)
-                      </label>
-                      <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                        <input id="liq-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                        <span>Use</span>
-                      </label>
-                    </div>
-                    <input
-                      id="liq-input-potassium-hr"
-                      type="number"
-                      min="0"
-                      max="2000"
-                      step="25"
-                      value="150"
-                      class="w-full h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                    />
-                  </div>
+                  <input
+                    id="liq-input-potassium-hr"
+                    type="number"
+                    min="0"
+                    max="2000"
+                    step="25"
+                    value="150"
+                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
                 </div>
               </div>
 
@@ -1374,32 +1407,6 @@
           </table>
         </div>
       </div>
-
-      <details class="surface-card rounded-2xl border px-4 py-3 text-xs print-card">
-        <summary class="font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
-          Pacing, Heat &amp; Mixing Notes (Sip every 15–20 min · Scale sodium in heat · Dissolve sugar in warm water first)
-        </summary>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px]">
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Steady Intake Cadence</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Take a sip every <strong>15–20 minutes</strong> rather than waiting until fatigue sets in, keeping gut absorption steady.
-            </p>
-          </div>
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Heat &amp; Sodium Scaling</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Warm conditions increase sweat sodium losses. Pair higher carb rates (&gt;70 g/h) with dual-source carbs and steady fluid.
-            </p>
-          </div>
-          <div class="space-y-0.5">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Sugar Water + Lemon Tip</div>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Dissolve sucrose in ~150–200 ml warm water first so it clears completely, then add cold water and lemon juice.
-            </p>
-          </div>
-        </div>
-      </details>
     </section>
 
     <!-- Help & Read-Me -->
@@ -1436,12 +1443,6 @@
       </div>
     </section>
 
-  </div>
-
-  <div id="mobile-summary" class="no-print" aria-live="polite">
-    <div><small id="ms-l1">Gel volume</small><strong id="ms-v1">–</strong></div>
-    <div><small id="ms-l2">Carbs</small><strong id="ms-v2">–</strong></div>
-    <div><small id="ms-l3">Duration</small><strong id="ms-v3">–</strong></div>
   </div>
 
   <script>
@@ -1629,6 +1630,7 @@
       `;
     }
 
+    // Location: ask the browser where the athlete is; fall back to Doncaster if unavailable or refused
     const DEFAULT_LOC = { lat: -37.7885, lon: 145.1245, name: 'Doncaster, Victoria (default)' };
     let userLoc = null;
     function getUserLocation() {
@@ -1645,7 +1647,7 @@
               const place = d.city || d.locality;
               if (place) name = d.principalSubdivision ? `${place}, ${d.principalSubdivision}` : place;
             }
-          } catch (e) { }
+          } catch (e) { /* keep generic name */ }
           userLoc = { lat, lon, name };
           resolve(userLoc);
         }, () => resolve(DEFAULT_LOC), { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
@@ -1738,6 +1740,7 @@
 
       const relevantTemp = state.weatherData.isPredictedDate ? state.weatherData.predictedTemp : state.weatherData.currentTemp;
 
+      // Adjust for temperature if known
       if (relevantTemp > 28) baseNa += 150;
       else if (relevantTemp < 15) baseNa -= 100;
 
@@ -1763,6 +1766,7 @@
       const boxTemp = state.weatherData.isPredictedDate ? w.predictedTemp : w.currentTemp;
       const iconMarkup = getWeatherIconSvg(w.condition);
 
+      // Gel weather card
       const gelWeatherIcon = document.getElementById('weather-condition-icon');
       if (gelWeatherIcon) gelWeatherIcon.innerHTML = iconMarkup;
       const gelRecText = document.getElementById('weather-recommendation-text');
@@ -1781,7 +1785,10 @@
       if (gelTempReadout) gelTempReadout.textContent = state.weatherData.isPredictedDate ? `${boxTemp} °C (Predicted)` : `${boxTemp} °C (Now)`;
       const gelHumReadout = document.getElementById('weather-humidity-readout');
       if (gelHumReadout) gelHumReadout.textContent = `${w.humidity}% RH`;
+      const gelNaBadge = document.getElementById('weather-sodium-badge');
+      if (gelNaBadge) gelNaBadge.textContent = `~${w.recNaHr} mg/h Na`;
 
+      // Liquid weather card
       const liqWeatherIcon = document.querySelector('[data-weather-icon]');
       if (liqWeatherIcon) liqWeatherIcon.innerHTML = iconMarkup;
       const liqRecText = document.querySelector('[data-weather-recommendation]');
@@ -1800,26 +1807,32 @@
       if (liqTempReadout) liqTempReadout.textContent = state.weatherData.isPredictedDate ? `${boxTemp} °C (Predicted)` : `${boxTemp} °C (Now)`;
       const liqHumReadout = document.querySelector('[data-weather-humidity]');
       if (liqHumReadout) liqHumReadout.textContent = `${w.humidity}% RH`;
+      const liqNaBadge = document.querySelector('[data-weather-sodium-badge]');
+      if (liqNaBadge) liqNaBadge.textContent = `~${w.recNaHr} mg/h Na`;
     }
 
-    // --- Gel Batch Math ---
+    // --- Gel Batch Math (Jimmy's Spreadsheet Model) ---
     function calculateGelBatch() {
       const hours = parseDurationHours(state.durationStr);
       const totalCarbsTarget = state.carbsPerHour * hours;
 
+      // Base ratio math
       const ratioSum = state.maltoRatio + state.fructoseRatio;
       const maltoFrac = ratioSum > 0 ? (state.maltoRatio / ratioSum) : 0.556;
       const fructoseFrac = ratioSum > 0 ? (state.fructoseRatio / ratioSum) : 0.444;
 
+      // Spreadsheet scale factor relative to 115g base carbs
       const scaleFactor = totalCarbsTarget / BASE_CARBS_G;
 
+      // Scaled base ingredients
       const maltoG = (BASE_MALTO_G * (maltoFrac / 0.556)) * scaleFactor;
       const fructoseG = (BASE_FRUCTOSE_G * (fructoseFrac / 0.444)) * scaleFactor;
       const actualCarbsG = maltoG + fructoseG;
 
       const pectinG = BASE_PECTIN_G * scaleFactor * state.consistency;
-      const waterG = BASE_WATER_G * scaleFactor / state.consistency;
+      const waterG = BASE_WATER_G * scaleFactor / state.consistency; // thin (<1) = more water, thick (>1) = less
 
+      // Electrolytes
       let sodiumCitrateG = 0;
       let sodiumMgTotal = 0;
       if (state.sodiumEnabled) {
@@ -1834,6 +1847,7 @@
         potassiumChlorideG = (potassiumMgTotal / 1000) / 0.524;
       }
 
+      // BCAAs
       let bcaaG = 0;
       if (state.bcaaEnabled) {
         if (state.bcaaMode === 'proportional') bcaaG = BASE_BCAA_G * scaleFactor;
@@ -1842,8 +1856,11 @@
       }
 
       const totalMassG = maltoG + fructoseG + pectinG + waterG + sodiumCitrateG + potassiumChlorideG + bcaaG;
+      
+      // Gel volume estimation (~210.92g mass = ~150ml volume at 1.00x consistency)
       const estimatedGelVolumeMl = Math.round((totalMassG / 210.92) * 150);
 
+      // Active flask capacity
       const activeFlasks = state.flasks.filter(f => f.active);
       const totalFlaskCap = activeFlasks.reduce((sum, f) => sum + f.cap, 0);
 
@@ -1874,9 +1891,11 @@
     function renderGelTab() {
       const calc = calculateGelBatch();
 
+      // Durations & Carbs stats
       document.getElementById('gel-stat-hours').textContent = `${calc.hours.toFixed(2)} h`;
       document.getElementById('gel-stat-total-carbs').textContent = `${calc.actualCarbsG.toFixed(2)} g`;
 
+      // Flask Alert & Allocations
       const capBadge = document.getElementById('gel-flask-cap-badge');
       if (capBadge) capBadge.textContent = `${calc.totalFlaskCap} ml Cap`;
 
@@ -1897,49 +1916,50 @@
         }
       }
 
+      // Render Flask Sliders
       const flaskContainer = document.getElementById('pouch-sizes-container');
       if (flaskContainer) {
         const flaskSig = state.flasks.map(f => f.id).join(',');
         if (flaskContainer.dataset.sig === flaskSig) {
           syncCapacityRows(flaskContainer, state.flasks, 'data-flask-slider');
         } else {
-          flaskContainer.dataset.sig = flaskSig;
-          flaskContainer.innerHTML = state.flasks.map((f, idx) => `
-            <div class="p-2.5 rounded-xl border ${f.active ? 'surface-card border-indigo-200 dark:border-indigo-800' : 'surface-subtle border-slate-200 dark:border-slate-800 opacity-60'} flex items-center justify-between gap-3 text-xs">
-              <label class="inline-flex items-center gap-2 font-bold cursor-pointer select-none">
-                <input type="checkbox" ${f.active ? 'checked' : ''} onchange="toggleFlask(${f.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
-                <span>Flask ${idx + 1}</span>
-              </label>
-              <div class="flex-1 max-w-xs mx-2">
-                <input
-                  type="range"
-                  data-flask-slider="${f.id}"
-                  min="150"
-                  max="500"
-                  step="5"
-                  value="${f.cap}"
-                  class="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-              <span class="font-extrabold tabular-nums w-12 text-right">${f.cap} ml</span>
+        flaskContainer.dataset.sig = flaskSig;
+        flaskContainer.innerHTML = state.flasks.map((f, idx) => `
+          <div class="p-2.5 rounded-xl border ${f.active ? 'surface-card border-indigo-200 dark:border-indigo-800' : 'surface-subtle border-slate-200 dark:border-slate-800 opacity-60'} flex items-center justify-between gap-3 text-xs">
+            <label class="inline-flex items-center gap-2 font-bold cursor-pointer select-none">
+              <input type="checkbox" ${f.active ? 'checked' : ''} onchange="toggleFlask(${f.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+              <span>Flask ${idx + 1}</span>
+            </label>
+            <div class="flex-1 max-w-xs mx-2">
+              <input
+                type="range"
+                data-flask-slider="${f.id}"
+                min="150"
+                max="500"
+                step="5"
+                value="${f.cap}"
+                class="w-full accent-indigo-600 cursor-pointer"
+              />
             </div>
-          `).join('');
+            <span class="font-extrabold tabular-nums w-12 text-right">${f.cap} ml</span>
+          </div>
+        `).join('');
 
-          state.flasks.forEach((f) => {
-            const slider = flaskContainer.querySelector(`[data-flask-slider="${f.id}"]`);
-            if (!slider) return;
-            slider.addEventListener('input', (e) => {
-              try {
-                const clamped = Math.max(150, Math.min(500, parseInt(e.target.value, 10) || 150));
-                const cur = state.flasks.find(x => x.id === f.id) || f;
-                cur.cap = clamped;
-                cur.active = true;
-                renderGelTab();
-              } catch (err) {
-                console.error('Flask slider input error:', err);
-              }
-            });
+        state.flasks.forEach((f) => {
+          const slider = flaskContainer.querySelector(`[data-flask-slider="${f.id}"]`);
+          if (!slider) return;
+          slider.addEventListener('input', (e) => {
+            try {
+              const clamped = Math.max(150, Math.min(500, parseInt(e.target.value, 10) || 150));
+              const cur = state.flasks.find(x => x.id === f.id) || f;
+              cur.cap = clamped;
+              cur.active = true;
+              renderGelTab();
+            } catch (err) {
+              console.error('Flask slider input error:', err);
+            }
           });
+        });
         }
       }
 
@@ -1952,8 +1972,12 @@
       const allocSummary = document.getElementById('pouch-allocation-summary');
       if (allocSummary) allocSummary.textContent = `${calc.totalFlaskCap} ml alloc`;
 
+      // Ratio & Hints
       const ratioPill = document.getElementById('gel-ratio-pill-bold');
       if (ratioPill) ratioPill.textContent = `${state.maltoRatio.toFixed(2)} : ${state.fructoseRatio.toFixed(2)}`;
+
+      const gelCarbsPill = document.getElementById('gel-card1-carbs-pill');
+      if (gelCarbsPill) gelCarbsPill.textContent = `${state.carbsPerHour.toFixed(0)} g/h`;
 
       const ratioSummary = document.getElementById('gel-ratio-summary');
       if (ratioSummary) ratioSummary.textContent = `Carb split: ${(calc.maltoFrac * 100).toFixed(1)}% Maltodextrin / ${(calc.fructoseFrac * 100).toFixed(1)}% Fructose`;
@@ -1964,6 +1988,7 @@
       const potHint = document.getElementById('gel-potassium-hint');
       if (potHint) potHint.textContent = state.potassiumEnabled ? `${state.potassiumMgHr} mg/h K` : 'Potassium disabled';
 
+      // KPI Cards
       document.getElementById('gel-kpi-volume').textContent = `${calc.estimatedGelVolumeMl} ml`;
       document.getElementById('gel-kpi-mass').textContent = `Total mass: ${calc.totalMassG.toFixed(1)} g`;
       document.getElementById('gel-kpi-carbs').textContent = `${calc.actualCarbsG.toFixed(1)} g`;
@@ -1978,6 +2003,7 @@
       document.getElementById('gel-summary-ratio-inline').textContent = `${state.maltoRatio.toFixed(2)} : ${state.fructoseRatio.toFixed(2)}`;
       document.getElementById('gel-summary-totals-inline').textContent = `${state.sodiumEnabled ? state.sodiumMgHr : 0} mg Na · ${state.potassiumEnabled ? state.potassiumMgHr : 0} mg K · ${calc.bcaaG.toFixed(2)} g BCAAs · Scale Factor: ${calc.scaleFactor.toFixed(3)}`;
 
+      // Render Recipe Table
       const tbody = document.getElementById('gel-recipe-tbody');
       if (tbody) {
         tbody.innerHTML = `
@@ -2042,6 +2068,7 @@
       updateWeatherDisplays();
     }
 
+    // Updates existing flask/bottle rows in place, so a slider being dragged is never replaced
     function syncCapacityRows(container, list, attr) {
       list.forEach((it) => {
         const sl = container.querySelector(`[${attr}="${it.id}"]`);
@@ -2057,6 +2084,7 @@
       });
     }
 
+    // --- Flask Control Helpers ---
     function toggleFlask(id) {
       const f = state.flasks.find(item => item.id === id);
       if (f) {
@@ -2065,8 +2093,12 @@
       }
     }
 
+    // --- Liquid Tab Calculations & Render ---
     function calculateLemonJuiceMl(sucroseG, totalVolMl) {
       if (totalVolMl <= 0 && sucroseG <= 0) return 0;
+      // Research-informed sensory balance:
+      // ~25 ml per 1,000 ml bottle fluid keeps acidity balanced across chosen bottle size,
+      // plus ~0.12 ml per g of sucrose to cut perceived sweetness without over-acidifying.
       const fluidComponentMl = (totalVolMl / 1000) * 25;
       const sugarComponentMl = sucroseG * 0.12;
       const rawMl = fluidComponentMl + sugarComponentMl;
@@ -2087,6 +2119,7 @@
       const card1FluidPill = document.getElementById('liq-card1-fluid-pill');
       if (card1FluidPill) card1FluidPill.textContent = `${fluidHr} ml/h`;
 
+      // Bottles Render
       document.getElementById('liq-bottle-cap-badge').textContent = `${totalVolMl} ml Cap`;
       document.getElementById('liq-bottle-count-label').textContent = `${activeBottles.length}`;
 
@@ -2096,49 +2129,50 @@
         if (bottleContainer.dataset.sig === bottleSig) {
           syncCapacityRows(bottleContainer, state.liqBottles, 'data-bottle-slider');
         } else {
-          bottleContainer.dataset.sig = bottleSig;
-          bottleContainer.innerHTML = state.liqBottles.map((b, idx) => `
-            <div class="p-2.5 rounded-xl border ${b.active ? 'surface-card border-indigo-200 dark:border-indigo-800' : 'surface-subtle border-slate-200 dark:border-slate-800 opacity-60'} flex items-center justify-between gap-3 text-xs">
-              <label class="inline-flex items-center gap-2 font-bold cursor-pointer select-none">
-                <input type="checkbox" ${b.active ? 'checked' : ''} onchange="toggleBottle(${b.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
-                <span>Bottle ${idx + 1}</span>
-              </label>
-              <div class="flex-1 max-w-xs mx-2">
-                <input
-                  type="range"
-                  data-bottle-slider="${b.id}"
-                  min="500"
-                  max="1000"
-                  step="10"
-                  value="${b.cap}"
-                  class="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-              <span class="font-extrabold tabular-nums w-14 text-right">${b.cap} ml</span>
+        bottleContainer.dataset.sig = bottleSig;
+        bottleContainer.innerHTML = state.liqBottles.map((b, idx) => `
+          <div class="p-2.5 rounded-xl border ${b.active ? 'surface-card border-indigo-200 dark:border-indigo-800' : 'surface-subtle border-slate-200 dark:border-slate-800 opacity-60'} flex items-center justify-between gap-3 text-xs">
+            <label class="inline-flex items-center gap-2 font-bold cursor-pointer select-none">
+              <input type="checkbox" ${b.active ? 'checked' : ''} onchange="toggleBottle(${b.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+              <span>Bottle ${idx + 1}</span>
+            </label>
+            <div class="flex-1 max-w-xs mx-2">
+              <input
+                type="range"
+                data-bottle-slider="${b.id}"
+                min="500"
+                max="1000"
+                step="10"
+                value="${b.cap}"
+                class="w-full accent-indigo-600 cursor-pointer"
+              />
             </div>
-          `).join('');
+            <span class="font-extrabold tabular-nums w-14 text-right">${b.cap} ml</span>
+          </div>
+        `).join('');
 
-          state.liqBottles.forEach((b) => {
-            const slider = bottleContainer.querySelector(`[data-bottle-slider="${b.id}"]`);
-            if (!slider) return;
-            slider.addEventListener('input', (e) => {
-              try {
-                const clamped = Math.max(500, Math.min(1000, parseInt(e.target.value, 10) || 500));
-                const cur = state.liqBottles.find(x => x.id === b.id) || b;
-                cur.cap = clamped;
-                cur.active = true;
-                renderLiquidTab();
-              } catch (err) {
-                console.error('Bottle slider input error:', err);
-              }
-            });
+        state.liqBottles.forEach((b) => {
+          const slider = bottleContainer.querySelector(`[data-bottle-slider="${b.id}"]`);
+          if (!slider) return;
+          slider.addEventListener('input', (e) => {
+            try {
+              const clamped = Math.max(500, Math.min(1000, parseInt(e.target.value, 10) || 500));
+              const cur = state.liqBottles.find(x => x.id === b.id) || b;
+              cur.cap = clamped;
+              cur.active = true;
+              renderLiquidTab();
+            } catch (err) {
+              console.error('Bottle slider input error:', err);
+            }
           });
+        });
         }
       }
 
       document.getElementById('liq-mix-summary').textContent = activeBottles.map(b => `${b.cap} ml`).join(' · ') || 'No active bottles';
       document.getElementById('liq-allocation-summary').textContent = `${totalVolMl} ml total drink`;
 
+      // Render dynamic table header with one column per active bottle and Batch Amount at the end
       const thead = document.getElementById('liq-recipe-thead');
       if (thead) {
         const bottleHeaders = activeBottles.map((b, idx) => `
@@ -2157,6 +2191,7 @@
         `;
       }
 
+      // Helper to allocate a batch quantity proportionally across active bottles by capacity
       const renderBottleCells = (batchAmount, unit, decimals = 2, isEnabled = true, isVolumeTarget = false) => {
         if (activeBottles.length === 0) return '';
         return activeBottles.map((b) => {
@@ -2171,6 +2206,7 @@
         }).join('');
       };
 
+      // Formulations Table
       let maltoG = 0, fructoseG = 0, sucroseG = 0;
       let lemonMl = 0;
 
@@ -2209,6 +2245,7 @@
 
       document.getElementById('liq-summary-powders').textContent = state.liqFormulationMode === 'sugar' ? `Table sugar: ${sucroseG.toFixed(1)} g` : `Carb powders: ${(maltoG + fructoseG).toFixed(1)} g`;
 
+      // Sync formulation mode toggle buttons & badge
       const btnModeMalto = document.getElementById('btn-liq-mode-malto');
       const btnModeSugar = document.getElementById('btn-liq-mode-sugar');
       const maltoWrap = document.getElementById('liq-malto-controls-wrap');
@@ -2315,6 +2352,14 @@
       updateWeatherDisplays();
     }
 
+    function updateBottleCap(id, val) {
+      const b = state.liqBottles.find(item => item.id === id);
+      if (b) {
+        b.cap = Math.max(500, Math.min(1000, parseInt(val, 10) || 500));
+        renderLiquidTab();
+      }
+    }
+
     function toggleBottle(id) {
       const b = state.liqBottles.find(item => item.id === id);
       if (b) {
@@ -2323,6 +2368,7 @@
       }
     }
 
+    // Enables continuous pointer dragging across range sliders while honoring min/max/step
     function enableSmoothRangeDragging(root = document) {
       if (!root || root.dataset?.smoothRangeBound === 'true') return;
       if (root.dataset) root.dataset.smoothRangeBound = 'true';
@@ -2333,6 +2379,7 @@
         const rect = slider.getBoundingClientRect();
         if (!rect.width) return parseFloat(slider.value) || 0;
 
+        // Account for thumb width so edge values reach min and max cleanly
         const thumbWidth = 20;
         const usableWidth = Math.max(1, rect.width - thumbWidth);
         const clampedX = Math.max(rect.left + thumbWidth / 2, Math.min(rect.right - thumbWidth / 2, clientX));
@@ -2353,10 +2400,19 @@
         const slider = e.target.closest('input[type="range"]');
         if (!slider || slider.disabled) return;
 
+        // Prevent native range control from hijacking or dropping pointer tracking
         e.preventDefault();
-        activeDrag = { slider, pointerId: e.pointerId };
 
-        try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+        activeDrag = {
+          slider,
+          pointerId: e.pointerId
+        };
+
+        try {
+          slider.setPointerCapture(e.pointerId);
+        } catch (_) {
+          // Fallback to window-level tracking if pointer capture is unavailable
+        }
 
         const nextVal = computeSteppedValue(slider, e.clientX);
         if (String(nextVal) !== String(slider.value)) {
@@ -2386,7 +2442,9 @@
           if (slider.hasPointerCapture && slider.hasPointerCapture(pointerId)) {
             slider.releasePointerCapture(pointerId);
           }
-        } catch (_) {}
+        } catch (_) {
+          // Ignore release errors
+        }
 
         if (slider.isConnected) {
           slider.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2399,6 +2457,7 @@
 
     // --- DOM Event Listeners ---
     document.addEventListener('DOMContentLoaded', () => {
+      // Tab Switching
       const btnGelTab = document.getElementById('tab-btn-gel');
       const btnLiqTab = document.getElementById('tab-btn-liquid');
       const gelPanel = document.getElementById('gel-tab-panel');
@@ -2422,6 +2481,7 @@
         renderLiquidTab();
       });
 
+      // Ride Date Event Listeners
       const gelDateInput = document.getElementById('weather-input-date');
       if (gelDateInput) {
         gelDateInput.addEventListener('change', (e) => {
@@ -2440,10 +2500,12 @@
         });
       }
 
+      // If location permission was already granted, load the forecast straight away (no prompt)
       if (navigator.permissions && navigator.permissions.query) {
         navigator.permissions.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') fetchLiveForecast(); }).catch(() => {});
       }
 
+      // Refresh Weather Button Listeners
       const btnRefreshWeather = document.getElementById('btn-refresh-weather');
       if (btnRefreshWeather) {
         btnRefreshWeather.addEventListener('click', () => fetchLiveForecast());
@@ -2453,6 +2515,7 @@
         btnLiqRefreshWeather.addEventListener('click', () => fetchLiveForecast());
       }
 
+      // Effort Select Listeners
       const gelEffortSelect = document.getElementById('weather-select-effort');
       if (gelEffortSelect) {
         gelEffortSelect.addEventListener('change', (e) => {
@@ -2472,6 +2535,7 @@
         });
       }
 
+      // Gel Inputs Wiring
       const durationInput = document.getElementById('gel-input-duration');
       if (durationInput) {
         durationInput.addEventListener('input', (e) => {
@@ -2508,6 +2572,7 @@
         });
       }
 
+      // Flask add / remove / clear
       const btnAddFlask = document.getElementById('btn-add-flask');
       if (btnAddFlask) {
         btnAddFlask.addEventListener('click', () => {
@@ -2536,6 +2601,7 @@
         });
       }
 
+      // Wire Gel Consistency dropdown listener
       const consistencySelect = document.getElementById('gel-select-consistency');
       if (consistencySelect) {
         consistencySelect.addEventListener('change', (e) => {
@@ -2626,6 +2692,33 @@
         });
       }
 
+      const liqVolInput = document.getElementById('liq-input-target-vol');
+      if (liqVolInput) {
+        liqVolInput.addEventListener('input', (e) => {
+          state.liqTargetVolMl = parseInt(e.target.value, 10) || 0;
+          renderLiquidTab();
+        });
+      }
+
+      const liqVolUp = document.getElementById('liq-vol-up');
+      if (liqVolUp) {
+        liqVolUp.addEventListener('click', () => {
+          state.liqTargetVolMl = Math.min(6000, state.liqTargetVolMl + 50);
+          if (liqVolInput) liqVolInput.value = state.liqTargetVolMl;
+          renderLiquidTab();
+        });
+      }
+
+      const liqVolDown = document.getElementById('liq-vol-down');
+      if (liqVolDown) {
+        liqVolDown.addEventListener('click', () => {
+          state.liqTargetVolMl = Math.max(100, state.liqTargetVolMl - 50);
+          if (liqVolInput) liqVolInput.value = state.liqTargetVolMl;
+          renderLiquidTab();
+        });
+      }
+
+      // Liquid Bottle Actions
       const btnAddBottle = document.getElementById('btn-liq-add-bottle');
       if (btnAddBottle) {
         btnAddBottle.addEventListener('click', () => {
@@ -2656,6 +2749,7 @@
         renderLiquidTab();
       });
 
+      // Gel ratio inputs (fed by the ratio buttons)
       const gelMaltoInput = document.getElementById('gel-input-malto');
       const gelFructoseInput = document.getElementById('gel-input-fructose');
       if (gelMaltoInput) {
@@ -2697,58 +2791,6 @@
         renderLiquidTab();
       });
 
-      const gelPotassiumToggle = document.getElementById('gel-toggle-potassium');
-      if (gelPotassiumToggle) {
-        gelPotassiumToggle.addEventListener('change', (e) => {
-          state.potassiumEnabled = e.target.checked;
-          renderGelTab();
-        });
-      }
-      const gelPotassiumInput = document.getElementById('gel-input-potassium');
-      if (gelPotassiumInput) {
-        gelPotassiumInput.addEventListener('input', (e) => {
-          state.potassiumMgHr = parseInt(e.target.value, 10) || 0;
-          renderGelTab();
-        });
-      }
-      const liqPotassiumToggle = document.getElementById('liq-toggle-potassium');
-      if (liqPotassiumToggle) {
-        liqPotassiumToggle.addEventListener('change', (e) => {
-          state.liqPotassiumEnabled = e.target.checked;
-          renderLiquidTab();
-        });
-      }
-      const liqPotassiumInput = document.getElementById('liq-input-potassium-hr');
-      if (liqPotassiumInput) {
-        liqPotassiumInput.addEventListener('input', (e) => {
-          state.liqPotassiumMgHr = parseInt(e.target.value, 10) || 0;
-          renderLiquidTab();
-        });
-      }
-      const gelBcaaToggle = document.getElementById('gel-toggle-bcaa');
-      if (gelBcaaToggle) {
-        gelBcaaToggle.addEventListener('change', (e) => {
-          state.bcaaEnabled = e.target.checked;
-          renderGelTab();
-        });
-      }
-      const gelBcaaMode = document.getElementById('gel-select-bcaa-mode');
-      if (gelBcaaMode) {
-        gelBcaaMode.addEventListener('change', (e) => {
-          state.bcaaMode = e.target.value;
-          renderGelTab();
-        });
-      }
-      const liqBcaaToggle = document.getElementById('liq-toggle-bcaa');
-      if (liqBcaaToggle) {
-        liqBcaaToggle.addEventListener('change', (e) => {
-          state.liqBcaaEnabled = e.target.checked;
-          const bcaaHint = document.getElementById('liq-hint-bcaa');
-          if (bcaaHint) bcaaHint.textContent = state.liqBcaaEnabled ? 'Enabled for drink mix' : 'Off by default for drink mixes';
-          renderLiquidTab();
-        });
-      }
-
       const liqLemonToggle = document.getElementById('liq-toggle-lemon');
       if (liqLemonToggle) {
         liqLemonToggle.addEventListener('change', (e) => {
@@ -2757,6 +2799,7 @@
         });
       }
 
+      // Weather Apply Actions
       document.getElementById('btn-apply-weather-sodium').addEventListener('click', () => {
         const hrs = parseDurationHours(state.durationStr);
         const w = computeWeatherRecommendation(hrs);
@@ -2779,10 +2822,12 @@
         renderLiquidTab();
       });
 
+      // Banner Dismiss
       document.getElementById('btn-dismiss-banner').addEventListener('click', () => {
         dismissStatusBanner();
       });
 
+      // Collapse / Expand Read-Me
       const btnToggleReadme = document.getElementById('btn-toggle-readme');
       const readmeContent = document.getElementById('readme-content');
       if (btnToggleReadme && readmeContent) {
@@ -2793,12 +2838,16 @@
         });
       }
 
+      // Print Button
+
+      // Dark Mode Toggle
       const themeToggleBtn = document.getElementById('btn-theme-toggle');
       themeToggleBtn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         themeToggleBtn.innerHTML = isDark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark mode';
       });
 
+      // Initial Sync & Render
       enableSmoothRangeDragging(document.body);
       syncDateFields();
       renderGelTab();
@@ -2807,6 +2856,8 @@
   </script>
 
   <script>
+  /* Drag sliders for the stepper fields. Each slider drives the existing field by
+     setting its value and firing a normal 'input' event, so the page's own logic runs unchanged. */
   (function () {
     var CFG = [
       { id: 'gel-input-duration',  kind: 'time', min: 15, max: 720, step: 15,    label: 'Gel ride duration' },
@@ -2853,7 +2904,7 @@
       sl.addEventListener('input', function () {
         paint(sl);
         queued = parseFloat(sl.value);
-        if (!raf) raf = requestAnimationFrame(push);
+        if (!raf) raf = requestAnimationFrame(push);   // at most one recalculation per frame
       });
       field.addEventListener('input', function () { if (document.activeElement === field) sync(); });
       var item = { sync: sync };
@@ -2865,61 +2916,14 @@
     });
 
     function syncAll() { items.forEach(function (i) { i.sync(); }); }
+    // Stepper buttons, Reset and tab switches change fields without firing input events
     document.addEventListener('click', function () { setTimeout(syncAll, 0); });
     window.addEventListener('load', syncAll);
   })();
   </script>
 
   <script>
-  (function () {
-    var txt = function (id) { var e = document.getElementById(id); return e ? e.textContent.trim() : '–'; };
-    var set = function (n, label, val) {
-      var l = document.getElementById('ms-l' + n), v = document.getElementById('ms-v' + n);
-      if (l.textContent !== label) l.textContent = label;
-      if (v.textContent !== val) v.textContent = val;
-    };
-    function refresh() {
-      var liquid = document.getElementById('liquid-tab-panel');
-      var isLiquid = liquid && !liquid.classList.contains('hidden');
-      if (isLiquid) {
-        set(1, 'Drink volume', txt('liq-allocation-summary').replace(/\s*total drink/i, '') || '–');
-        set(2, 'Carbs', txt('liq-stat-total-carbs'));
-        set(3, 'Fluid / hour', txt('liq-stat-fluid-hr'));
-      } else {
-        set(1, 'Gel volume', txt('gel-kpi-volume'));
-        set(2, 'Carbs', txt('gel-kpi-carbs'));
-        set(3, 'Duration', txt('gel-kpi-duration'));
-      }
-    }
-    var queued = false;
-    function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; refresh(); }); }
-    new MutationObserver(schedule).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
-    document.addEventListener('click', function () { setTimeout(schedule, 0); });
-    window.addEventListener('load', schedule);
-    refresh();
-  })();
-  </script>
-
-  <script>
-  (function () {
-    var cards = document.querySelectorAll('section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card');
-    cards.forEach(function (card) {
-      var head = card.firstElementChild;
-      if (!head) return;
-      head.classList.add('collapsible-head');
-      head.setAttribute('role', 'button'); head.setAttribute('tabindex', '0'); head.setAttribute('aria-expanded', 'true');
-      function toggle(e) {
-        if (e.target.closest('button, input, select, a')) return;
-        var collapsed = card.classList.toggle('is-collapsed');
-        head.setAttribute('aria-expanded', String(!collapsed));
-      }
-      head.addEventListener('click', toggle);
-      head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
-    });
-  })();
-  </script>
-
-  <script>
+    // How to use: toggle panel; closed by default
     (function () {
       var btn = document.getElementById('btn-howto'), panel = document.getElementById('howto-panel');
       if (!btn || !panel) return;
@@ -2958,6 +2962,7 @@
     function hideSteppers(f) { var w = f.closest('.stepper-wrap'), b = w && w.querySelector('.stepper-btns'); if (b) b.style.display = 'none'; f.style.paddingRight = ''; }
     var effort = function () { var e = $('weather-select-effort'); return e ? e.value : 'easy'; };
 
+    // Suggested carbs per hour from duration and effort zone (a starting point; the athlete can override)
     function suggest(mins, eff) {
       var h = mins / 60, base = h <= 1 ? 30 : h <= 3 ? 60 : h <= 4.5 ? 75 : 90;
       var adj = { easy: 0, moderate: 15, hard: 30 }[eff] || 0;
@@ -2989,6 +2994,7 @@
       var s = $(id); if (s) s.addEventListener('change', function () { tabs.forEach(function (t) { if (t.apply) { t.manual = false; t.apply(); } }); });
     });
 
+    // Ratio buttons
     var RATIOS = [{ label: '1 : 0.8<small>Gel default</small>', m: 1, f: 0.8 }, { label: '1 : 1<small>Even split</small>', m: 1, f: 1 }, { label: '2 : 1<small>Glucose heavy</small>', m: 2, f: 1 }];
     [['gel-input-malto', 'gel-input-fructose'], ['liq-input-malto', 'liq-input-fructose']].forEach(function (ids) {
       var m = $(ids[0]), f = $(ids[1]); if (!m || !f) return;
@@ -3000,6 +3006,7 @@
     var sw = $('liq-sugar-controls-wrap');
     if (sw) { var n = document.createElement('p'); n.className = 'text-[11px] text-slate-500 dark:text-slate-400'; n.textContent = 'Table sugar is already 1 : 1 glucose to fructose, so no ratio is needed.'; sw.prepend(n); }
 
+    // Bottle size buttons
     var bc = $('liq-bottles-container');
     if (bc) {
       var sizes = [{ label: '500<small>ml</small>', v: 500 }, { label: '650<small>ml</small>', v: 650 }, { label: '750<small>ml</small>', v: 750 }, { label: '1 L<small>1000 ml</small>', v: 1000 }];
@@ -3009,6 +3016,7 @@
       bc.addEventListener('input', refreshAll);
     }
 
+    // Liquid: scaled batch recipe card
     var tb = $('liq-recipe-tbody'), card = tb && tb.closest('.print-card');
     if (card) {
       var h2 = card.querySelector('h2');
@@ -3035,6 +3043,7 @@
       fill();
     }
 
+    // Print only the recipe card, and copy the recipe as text
     function printSection(sec) {
       var chain = []; for (var n = sec.parentElement; n && n !== document.body; n = n.parentElement) chain.push(n);
       chain.forEach(function (x) { x.classList.add('print-chain'); }); sec.classList.add('print-target'); document.body.classList.add('print-one');

@@ -340,6 +340,57 @@
     section.border-2 > div:first-child > span:first-child, div.border-2.surface-card > div:first-child > span:first-child { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
     section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 20px !important; box-shadow: none !important; padding: 1.1rem !important; }
     @media (min-width: 1024px) { section.border-2 .grid > .surface-card:not(:first-child), div.border-2.surface-card .grid > .surface-card:not(:first-child) { border-left: 1px solid var(--line) !important; } }
+
+    /* ===== Weather inside the mix card ===== */
+    .wx-box { border: 1px solid var(--line); background: var(--sub); border-radius: 16px; padding: 0.75rem 0.85rem; margin-bottom: 0.9rem; }
+    .wx-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+    .wx-text { min-width: 0; flex: 1 1 12rem; }
+    .wx-line1 { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
+    .wx-line2 { font-size: 0.76rem; color: var(--muted); margin-top: 0.1rem; line-height: 1.3; }
+    .wx-box button.wx-btn { border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .wx-box button.wx-check { background: #2F5BEA; color: #fff; border: 0; }
+    .wx-more { margin-top: 0.5rem; padding: 0; border: 0; background: none; color: #2F5BEA; font-size: 0.76rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .wx-more::after { content: ""; width: 0.4rem; height: 0.4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-1px); transition: transform .15s; }
+    .wx-more[aria-expanded="true"]::after { transform: rotate(-135deg); }
+    .wx-details { margin-top: 0.7rem; display: grid; gap: 0.7rem; }
+    .wx-details[hidden] { display: none; }
+    .wx-details > .grid { grid-template-columns: 1fr 1fr !important; }
+    .wx-details [id$="recommendation-text"], .wx-details #btn-apply-weather-sodium { }
+    .wx-hide { display: none !important; }
+    #gel-tab-panel > details, #liquid-tab-panel > details { order: 4; }
+
+    /* ===== Smaller header (desktop) ===== */
+    header.banner { padding: 0.95rem 1.4rem; border-radius: 18px; }
+    .banner h1 { font-size: clamp(1.2rem, 0.95rem + 0.9vw, 1.65rem); max-width: 32ch; }
+    .banner p { font-size: 0.85rem; margin-top: 0.3rem; max-width: 62ch; }
+    .banner-actions { margin-top: 0.7rem; }
+    .banner-actions button { padding: 0.35rem 0.85rem; font-size: 0.78rem; }
+    .banner-art { width: 170px; }
+    .howto-body { font-size: 0.85rem; }
+
+    /* ===== Weather row, sodium row, two cards ===== */
+    .wx-box { padding: 0.6rem 0.8rem; }
+    .wx-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-width: 0; }
+    .wx-line1, .wx-line2 { min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wx-line1 { font-size: 0.82rem; font-weight: 700; }
+    .wx-line2 { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+    .wx-row2 { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+    .wx-more { margin: 0; flex: none; }
+    .wx-actions { flex: none; display: flex; gap: 0.4rem; }
+    .wx-box button.wx-btn { padding: 0.3rem 0.8rem; }
+    .wx-details { margin: 0.6rem 0 0; padding: 0.6rem 0 0; border-top: 1px solid var(--line); gap: 0.6rem; }
+    .wx-details > :first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .wx-details .surface-subtle { background: var(--card) !important; }
+    .wx-details .grid > .surface-subtle { margin: 0; }
+    .wx-details h2 { font-size: 0.9rem !important; }
+    .wx-details label, .wx-details .compact-field-label { font-size: 0.72rem; }
+    .wx-two { grid-template-columns: 1fr 1fr !important; align-items: stretch; }
+    .wx-two > .surface-subtle { margin: 0; min-width: 0; }
+
+    /* Status messages float over the page, so showing or hiding them never moves the layout */
+    #status-banner { position: fixed; left: 0; right: 0; bottom: 1.25rem; margin: 0 auto !important; width: max-content; max-width: min(92vw, 30rem); z-index: 80; background: var(--card) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: 0 12px 32px -10px rgba(20,30,60,.45); pointer-events: auto; }
+    #status-banner-text { min-width: 0; }
+    @media print { #status-banner { display: none !important; } }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -396,7 +447,7 @@
     </nav>
 
     <!-- Toast / Notice Banner -->
-    <div id="status-banner" class="hidden opacity-0 -translate-y-1 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border bg-indigo-50 text-indigo-900 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-800 flex items-center justify-between gap-3">
+    <div id="status-banner" role="status" aria-live="polite" class="hidden opacity-0 -translate-y-1 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border bg-indigo-50 text-indigo-900 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-800 flex items-center justify-between gap-3">
       <span id="status-banner-text"></span>
       <button id="btn-dismiss-banner" type="button" class="text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer" aria-label="Dismiss">Dismiss</button>
     </div>
@@ -768,27 +819,6 @@
                   <p id="gel-sodium-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Sodium disabled</p>
                 </div>
 
-                <div class="p-2.5 rounded-xl surface-subtle border space-y-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1">
-                    <label for="gel-input-potassium" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                      Potassium (mg/h)
-                    </label>
-                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                      <input id="gel-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                      <span>Use</span>
-                    </label>
-                  </div>
-                  <input
-                    id="gel-input-potassium"
-                    type="number"
-                    min="0"
-                    max="2000"
-                    step="25"
-                    value="200"
-                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                  />
-                  <p id="gel-potassium-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Potassium disabled</p>
-                </div>
               </div>
 
               <div class="p-2.5 rounded-xl surface-subtle border space-y-1.5">
@@ -907,7 +937,7 @@
             <div data-kpi="rate" class="p-3.5 rounded-xl surface-card border space-y-1">
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Carbs Per Hour</div>
               <div id="gel-kpi-carbs-hr" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">98.5 g/h</div>
-              <div id="gel-kpi-electrolytes-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 mg Na · 0 mg K /h</div>
+              <div id="gel-kpi-electrolytes-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 mg Na /h</div>
             </div>
           </div>
 
@@ -916,7 +946,7 @@
               Malto : Fructose ratio: <strong id="gel-summary-ratio-inline" class="text-indigo-600 dark:text-indigo-400 font-extrabold">1.00 : 0.80</strong>
             </span>
             <span id="gel-summary-totals-inline" class="text-slate-600 dark:text-slate-300 font-semibold">
-              0 mg Na · 0 mg K · 0.00 g BCAAs · Scale Factor: 2.998
+              0 mg Na · 0.00 g BCAAs · Scale Factor: 2.998
             </span>
           </div>
         </div>
@@ -1338,26 +1368,6 @@
                   />
                 </div>
 
-                <div class="p-2.5 rounded-xl surface-subtle border flex flex-col justify-between gap-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1">
-                    <label for="liq-input-potassium-hr" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
-                      Potassium (mg/h)
-                    </label>
-                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer select-none shrink-0 whitespace-nowrap">
-                      <input id="liq-toggle-potassium" type="checkbox" class="w-3.5 h-3.5 accent-purple-600 rounded cursor-pointer" />
-                      <span>Use</span>
-                    </label>
-                  </div>
-                  <input
-                    id="liq-input-potassium-hr"
-                    type="number"
-                    min="0"
-                    max="2000"
-                    step="25"
-                    value="150"
-                    class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                  />
-                </div>
               </div>
 
               <div class="p-2.5 rounded-xl surface-subtle border flex items-center justify-between gap-2">
@@ -1438,7 +1448,7 @@
           <strong>Duration formats:</strong> Enter ride time as <code>H:MM</code> (e.g., <code>3:30</code> for 3.5 hours) or decimal hours (e.g., <code>3.5</code>).
         </p>
         <p>
-          <strong>Electrolyte conversions:</strong> Sodium citrate is calculated at ~23% elemental sodium by mass, and potassium chloride at ~52.4% elemental potassium by mass.
+          <strong>Electrolyte conversions:</strong> Sodium citrate is calculated at ~23% elemental sodium by mass.
         </p>
       </div>
     </section>
@@ -1465,8 +1475,6 @@
       fructoseRatio: 0.8,
       sodiumMgHr: 400,
       sodiumEnabled: false,
-      potassiumMgHr: 200,
-      potassiumEnabled: false,
       consistency: 1.0,
       bcaaEnabled: false,
       bcaaMode: 'proportional',
@@ -1498,8 +1506,6 @@
       liqLemonRateMl750: 20,
       liqSodiumMgHr: 500,
       liqSodiumEnabled: false,
-      liqPotassiumMgHr: 150,
-      liqPotassiumEnabled: false,
       liqBcaaEnabled: false,
       liqBottles: [
         { id: 1, cap: 750, active: true },
@@ -1840,12 +1846,6 @@
         sodiumCitrateG = (sodiumMgTotal / 1000) / 0.23;
       }
 
-      let potassiumChlorideG = 0;
-      let potassiumMgTotal = 0;
-      if (state.potassiumEnabled) {
-        potassiumMgTotal = state.potassiumMgHr * hours;
-        potassiumChlorideG = (potassiumMgTotal / 1000) / 0.524;
-      }
 
       // BCAAs
       let bcaaG = 0;
@@ -1855,7 +1855,7 @@
         else bcaaG = 15.0;
       }
 
-      const totalMassG = maltoG + fructoseG + pectinG + waterG + sodiumCitrateG + potassiumChlorideG + bcaaG;
+      const totalMassG = maltoG + fructoseG + pectinG + waterG + sodiumCitrateG + bcaaG;
       
       // Gel volume estimation (~210.92g mass = ~150ml volume at 1.00x consistency)
       const estimatedGelVolumeMl = Math.round((totalMassG / 210.92) * 150);
@@ -1875,8 +1875,6 @@
         waterG,
         sodiumCitrateG,
         sodiumMgTotal,
-        potassiumChlorideG,
-        potassiumMgTotal,
         bcaaG,
         totalMassG,
         estimatedGelVolumeMl,
@@ -1985,9 +1983,6 @@
       const sodiumHint = document.getElementById('gel-sodium-hint');
       if (sodiumHint) sodiumHint.textContent = state.sodiumEnabled ? `${state.sodiumMgHr} mg/h Na` : 'Sodium disabled';
 
-      const potHint = document.getElementById('gel-potassium-hint');
-      if (potHint) potHint.textContent = state.potassiumEnabled ? `${state.potassiumMgHr} mg/h K` : 'Potassium disabled';
-
       // KPI Cards
       document.getElementById('gel-kpi-volume').textContent = `${calc.estimatedGelVolumeMl} ml`;
       document.getElementById('gel-kpi-mass').textContent = `Total mass: ${calc.totalMassG.toFixed(1)} g`;
@@ -1996,12 +1991,12 @@
       document.getElementById('gel-kpi-duration').textContent = state.durationStr;
       document.getElementById('gel-kpi-hours').textContent = `${calc.hours.toFixed(2)} hours total`;
       document.getElementById('gel-kpi-carbs-hr').textContent = `${state.carbsPerHour.toFixed(1)} g/h`;
-      document.getElementById('gel-kpi-electrolytes-sub').textContent = `${state.sodiumEnabled ? state.sodiumMgHr : 0} mg Na · ${state.potassiumEnabled ? state.potassiumMgHr : 0} mg K /h`;
+      document.getElementById('gel-kpi-electrolytes-sub').textContent = `${state.sodiumEnabled ? state.sodiumMgHr : 0} mg Na /h`;
 
       document.getElementById('gel-scaled-subtitle').textContent = `Scale factor ${calc.scaleFactor.toFixed(3)}× for ${calc.estimatedGelVolumeMl} ml gel and ${calc.actualCarbsG.toFixed(2)} g carbs.`;
       document.getElementById('gel-scale-pill').textContent = `Scale ${calc.scaleFactor.toFixed(3)}×`;
       document.getElementById('gel-summary-ratio-inline').textContent = `${state.maltoRatio.toFixed(2)} : ${state.fructoseRatio.toFixed(2)}`;
-      document.getElementById('gel-summary-totals-inline').textContent = `${state.sodiumEnabled ? state.sodiumMgHr : 0} mg Na · ${state.potassiumEnabled ? state.potassiumMgHr : 0} mg K · ${calc.bcaaG.toFixed(2)} g BCAAs · Scale Factor: ${calc.scaleFactor.toFixed(3)}`;
+      document.getElementById('gel-summary-totals-inline').textContent = `${state.sodiumEnabled ? state.sodiumMgHr : 0} mg Na · ${calc.bcaaG.toFixed(2)} g BCAAs · Scale Factor: ${calc.scaleFactor.toFixed(3)}`;
 
       // Render Recipe Table
       const tbody = document.getElementById('gel-recipe-tbody');
@@ -2034,13 +2029,6 @@
             <td class="py-2.5 px-4 font-bold text-slate-900 dark:text-white">${calc.sodiumCitrateG.toFixed(2)} g</td>
             <td class="py-2.5 px-4 text-slate-500">${state.sodiumEnabled ? `${state.sodiumMgHr} mg/h Na` : 'Disabled'}</td>
             <td class="py-2.5 pl-4 text-right text-slate-400">~23% Na by mass</td>
-          </tr>
-          <tr class="${state.potassiumEnabled ? '' : 'opacity-40'}">
-            <td class="py-2.5 pr-4 font-bold">Potassium chloride</td>
-            <td class="py-2.5 px-4 text-slate-500">Optional</td>
-            <td class="py-2.5 px-4 font-bold text-slate-900 dark:text-white">${calc.potassiumChlorideG.toFixed(2)} g</td>
-            <td class="py-2.5 px-4 text-slate-500">${state.potassiumEnabled ? `${state.potassiumMgHr} mg/h K` : 'Disabled'}</td>
-            <td class="py-2.5 pl-4 text-right text-slate-400">~52.4% K by mass</td>
           </tr>
           <tr class="${state.bcaaEnabled ? '' : 'opacity-40'}">
             <td class="py-2.5 pr-4 font-bold">BCAAs</td>
@@ -2238,11 +2226,6 @@
         naG = ((state.liqSodiumMgHr * hours) / 1000) / 0.23;
       }
 
-      let kG = 0;
-      if (state.liqPotassiumEnabled) {
-        kG = ((state.liqPotassiumMgHr * hours) / 1000) / 0.524;
-      }
-
       document.getElementById('liq-summary-powders').textContent = state.liqFormulationMode === 'sugar' ? `Table sugar: ${sucroseG.toFixed(1)} g` : `Carb powders: ${(maltoG + fructoseG).toFixed(1)} g`;
 
       // Sync formulation mode toggle buttons & badge
@@ -2300,12 +2283,6 @@
               ${renderBottleCells(naG, 'g', 2, state.liqSodiumEnabled)}
               <td class="py-2.5 pl-4 text-right font-extrabold whitespace-nowrap">${naG.toFixed(2)} g</td>
             </tr>
-            <tr class="${state.liqPotassiumEnabled ? '' : 'opacity-40'}">
-              <td class="py-2.5 pr-4 font-bold">Potassium chloride</td>
-              <td class="py-2.5 px-4 text-slate-500">${state.liqPotassiumEnabled ? `${state.liqPotassiumMgHr} mg/h K` : 'Disabled'}</td>
-              ${renderBottleCells(kG, 'g', 2, state.liqPotassiumEnabled)}
-              <td class="py-2.5 pl-4 text-right font-extrabold whitespace-nowrap">${kG.toFixed(2)} g</td>
-            </tr>
             <tr>
               <td class="py-2.5 pr-4 font-bold">Water Top-Up</td>
               <td class="py-2.5 px-4 text-slate-500">Bottle Volume</td>
@@ -2332,12 +2309,6 @@
               <td class="py-2.5 px-4 text-slate-500">${state.liqSodiumEnabled ? `${state.liqSodiumMgHr} mg/h Na` : 'Disabled'}</td>
               ${renderBottleCells(naG, 'g', 2, state.liqSodiumEnabled)}
               <td class="py-2.5 pl-4 text-right font-extrabold whitespace-nowrap">${naG.toFixed(2)} g</td>
-            </tr>
-            <tr class="${state.liqPotassiumEnabled ? '' : 'opacity-40'}">
-              <td class="py-2.5 pr-4 font-bold">Potassium chloride</td>
-              <td class="py-2.5 px-4 text-slate-500">${state.liqPotassiumEnabled ? `${state.liqPotassiumMgHr} mg/h K` : 'Disabled'}</td>
-              ${renderBottleCells(kG, 'g', 2, state.liqPotassiumEnabled)}
-              <td class="py-2.5 pl-4 text-right font-extrabold whitespace-nowrap">${kG.toFixed(2)} g</td>
             </tr>
             <tr>
               <td class="py-2.5 pr-4 font-bold">Water Top-Up</td>
@@ -2749,6 +2720,12 @@
         renderLiquidTab();
       });
 
+      // Gel BCAA controls
+      const gelBcaaToggle = document.getElementById('gel-toggle-bcaa');
+      if (gelBcaaToggle) gelBcaaToggle.addEventListener('change', (e) => { state.bcaaEnabled = e.target.checked; renderGelTab(); });
+      const gelBcaaMode = document.getElementById('gel-select-bcaa-mode');
+      if (gelBcaaMode) gelBcaaMode.addEventListener('change', (e) => { state.bcaaMode = e.target.value; renderGelTab(); });
+
       // Gel ratio inputs (fed by the ratio buttons)
       const gelMaltoInput = document.getElementById('gel-input-malto');
       const gelFructoseInput = document.getElementById('gel-input-fructose');
@@ -3076,5 +3053,74 @@
     refreshAll();
   })();
   </script>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var setText = function (el, t) { if (el && el.textContent !== t) el.textContent = t; };
+    var boxes = [];
+
+    function build(cfg) {
+      var weather = document.querySelector(cfg.weather), recipe = cfg.recipe(), ratio = $(cfg.ratioId);
+      if (!weather || !recipe || !ratio) return;
+      var mixCard = ratio.closest('.surface-card');
+      var apply = weather.querySelector('button[id*="apply"]'), refresh = weather.querySelector('button[id*="refresh"], button[data-weather-refresh]');
+      var recText = weather.querySelector('[id*="recommendation-text"], [data-weather-recommendation]'), notes = weather.querySelector('details');
+      var loc = weather.querySelector('#weather-location-label, [data-weather-location]');
+      var grid = weather.querySelector('.grid'), pred = grid && grid.children[1] && (grid.children[1].querySelector('.h-8') || grid.children[1]);
+      var effort = $(cfg.effortId);
+      if (!apply || !refresh || !recText || !notes || !mixCard) return;
+
+      var box = document.createElement('div'); box.className = 'wx-box';
+      box.innerHTML = '<div class="wx-row"><div class="wx-line1"></div><button type="button" class="wx-more no-print" aria-expanded="false">Forecast</button></div>' +
+        '<div class="wx-details" hidden></div>' +
+        '<div class="wx-row wx-row2"><div class="wx-line2"></div><div class="wx-actions no-print"></div></div>';
+      var actions = box.querySelector('.wx-actions'), l1 = box.querySelector('.wx-line1'), l2 = box.querySelector('.wx-line2');
+      var more = box.querySelector('.wx-more'), details = box.querySelector('.wx-details');
+
+      var check = document.createElement('button'); check.type = 'button'; check.className = 'wx-btn wx-check'; check.textContent = 'Check forecast';
+      check.addEventListener('click', function () { refresh.click(); });
+      apply.classList.add('wx-btn'); apply.textContent = 'Apply';
+      actions.appendChild(check); actions.appendChild(apply);
+
+      // Move (not copy) the original parts so their ids and handlers keep working
+      var head = weather.children[0], recBox = recText.closest('.surface-subtle') || recText.parentElement;
+      details.appendChild(head); if (grid) details.appendChild(grid); details.appendChild(recBox);
+      recBox.classList.add('wx-hide');
+      more.addEventListener('click', function () { var open = details.hidden; details.hidden = !open; more.setAttribute('aria-expanded', String(open)); });
+
+      // Sodium and BCAAs become the two cards on the line below
+      var field = $(cfg.sodiumId), sgrid = field && field.closest('.grid');
+      var bcaa = $(cfg.bcaaId), bcaaBlock = bcaa && bcaa.closest('.surface-subtle');
+      if (sgrid) {
+        if (bcaaBlock && bcaaBlock.parentElement !== sgrid) sgrid.appendChild(bcaaBlock);
+        sgrid.classList.add('wx-two'); sgrid.before(box);
+      } else { mixCard.appendChild(box); }
+
+      recipe.after(notes); notes.classList.add('wx-notes');
+      weather.remove();
+
+      function refreshBox() {
+        var loaded = loc && !/not set/i.test(loc.textContent);
+        var zone = effort && effort.selectedIndex >= 0 ? effort.options[effort.selectedIndex].text.split(' \u00b7 ')[0] : '';
+        var conds = pred ? pred.textContent.replace(/\s+/g, ' ').trim().replace(/\s*\|\s*/g, ' \u00b7 ') : '';
+        var rec = recText.textContent.replace(/\s+/g, ' ').trim(), m = rec.match(/([\d,]+)\s*mg\/h.*?([\d,]+)\s*mg over/);
+        setText(l1, loaded ? zone + ' \u00b7 ' + conds : 'Weather not checked yet');
+        setText(l2, loaded ? (m ? 'Suggested sodium: ' + m[1] + ' mg/h (~' + m[2] + ' mg total)' : rec) : 'Check the forecast for a sodium suggestion');
+        check.style.display = loaded ? 'none' : ''; apply.style.display = loaded ? '' : 'none';
+      }
+      boxes.push(refreshBox); refreshBox();
+    }
+
+    build({ weather: 'section[aria-label^="Road Weather"]', recipe: function () { return document.querySelector('section[aria-label="Gel Batch Recipe"]'); }, ratioId: 'gel-input-malto', sodiumId: 'gel-input-sodium', bcaaId: 'gel-toggle-bcaa', effortId: 'weather-select-effort' });
+    build({ weather: '#liquid-tab-panel > div[aria-label*="Weather"]', recipe: function () { var t = $('liq-recipe-tbody'); return t && t.closest('.print-card'); }, ratioId: 'liq-input-malto', sodiumId: 'liq-input-sodium-hr', bcaaId: 'liq-toggle-bcaa', effortId: 'liq-weather-select-effort' });
+
+    var q = false;
+    new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; boxes.forEach(function (f) { f(); }); }); })
+      .observe(document.body, { subtree: true, childList: true, characterData: true });
+    document.addEventListener('change', function () { boxes.forEach(function (f) { f(); }); });
+  })();
+  </script>
+
 </body>
 </html>

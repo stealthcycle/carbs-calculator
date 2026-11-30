@@ -308,6 +308,30 @@
     .banner-actions button svg { width: 1.1rem; height: 1.1rem; flex: none; }
     .howto-sign { font-weight: 700; }
     .howto-body { margin-top: 0.9rem; max-width: 60ch; }
+
+    /* ===== Presets, ratio chips, recipe card, print ===== */
+    .chip-title { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin: 0 0 0.35rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+    .chip { flex: 1 1 0; min-width: 4.2rem; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 0.5rem 0.5rem; font-size: 0.85rem; font-weight: 700; line-height: 1.15; cursor: pointer; text-align: center; transition: background .12s, border-color .12s; }
+    .chip small { display: block; margin-top: 0.1rem; font-size: 0.68rem; font-weight: 500; color: var(--muted); }
+    .chip:hover { border-color: #2F5BEA; }
+    .chip.on { background: #2F5BEA; border-color: #2F5BEA; color: #fff; }
+    .chip.on small { color: rgba(255,255,255,.85); }
+    #gel-tab-panel:not(.hidden), #liquid-tab-panel:not(.hidden) { display: flex; flex-direction: column; gap: 1.25rem; margin: 0 !important; }
+    #gel-tab-panel > *, #liquid-tab-panel > * { margin: 0 !important; }
+    #gel-tab-panel > section[aria-label="Gel Fueling Inputs"] { order: 1; }
+    #gel-tab-panel > section[aria-label^="Road Weather"] { order: 2; }
+    #gel-tab-panel > section[aria-label="Gel Batch Recipe"] { order: 3; }
+    #liquid-tab-panel > div.print-card { order: 3; }
+    #liquid-tab-panel > div[aria-label*="Weather"] { order: 2; }
+    #liquid-tab-panel > div.border-2 { order: 1; }
+    @media print {
+      body.print-one > *:not(.print-chain) { display: none !important; }
+      body.print-one .print-chain > *:not(.print-chain):not(.print-target) { display: none !important; }
+      body.print-one .print-target { box-shadow: none !important; margin: 0 !important; }
+      .print-target, .print-target * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { margin: 12mm; }
+    }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -326,11 +350,11 @@
           <p>This app helps cyclists and endurance athletes plan homemade gels and carb drinks, so they can fuel properly for training and events.</p>
           <ol>
             <li><strong>Pick a tab.</strong> Gels for flask-ready gels, or Liquid for carb drinks in bottles. For drinks you can use a maltodextrin and fructose mix, or choose Sugar Water + Lemon: just table sugar and lemon, no special powders needed.</li>
-            <li><strong>Enter your ride.</strong> Set the ride duration and your target carbs per hour.</li>
-            <li><strong>Set the mix.</strong> Choose the maltodextrin-to-fructose ratio and, for gels, how thin or thick you want them.</li>
+            <li><strong>Enter your ride.</strong> Pick Coffee ride, Fondo or Epic, or set a custom time. Choose your effort zone and the app suggests carbs per hour, which you can change.</li>
+            <li><strong>Set the mix.</strong> Choose a maltodextrin-to-fructose ratio (1 : 0.8, 1 : 1 or 2 : 1) and, for gels, how thin or thick you want them.</li>
             <li><strong>Add your containers.</strong> Set the number and size of your flasks or bottles. The app warns you if the batch won't fit.</li>
             <li><strong>Check the forecast (optional).</strong> For hot rides the app suggests extra sodium, which you can add to the plan.</li>
-            <li><strong>Make it.</strong> Weigh out the quantities in the recipe, mix and fill. Print or save the plan to take with you.</li>
+            <li><strong>Make it.</strong> Weigh out the quantities in the recipe, mix and fill. Print or copy the recipe card to take with you.</li>
           </ol>
         </div>
       </div>
@@ -443,9 +467,9 @@
               id="weather-select-effort"
               class="w-full h-8 pr-7 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
             >
-              <option value="easy">Easy / Endurance (Z2)</option>
-              <option value="moderate" selected>Moderate / Tempo (Z3)</option>
-              <option value="hard">Hard / Race Threshold (Z4+)</option>
+              <option value="easy" selected>Zone 2 · Endurance</option>
+              <option value="moderate">Zone 3 · Tempo</option>
+              <option value="hard">Zone 4+ · Threshold</option>
             </select>
           </div>
         </div>
@@ -980,9 +1004,9 @@
               id="liq-weather-select-effort"
               class="w-full h-8 pr-7 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs truncate focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
             >
-              <option value="easy">Easy / Endurance (Z2)</option>
-              <option value="moderate" selected>Moderate / Tempo (Z3)</option>
-              <option value="hard">Hard / Race Threshold (Z4+)</option>
+              <option value="easy" selected>Zone 2 · Endurance</option>
+              <option value="moderate">Zone 3 · Tempo</option>
+              <option value="hard">Zone 4+ · Threshold</option>
             </select>
           </div>
         </div>
@@ -1441,12 +1465,11 @@
       flasks: [
         { id: 1, cap: 150, active: true },
         { id: 2, cap: 150, active: true },
-        { id: 3, cap: 150, active: true },
-        { id: 4, cap: 150, active: false }
+        { id: 3, cap: 150, active: true }
       ],
       // Weather state
       rideDate: todayStr,
-      effortLevel: 'moderate',
+      effortLevel: 'easy',
       weatherData: {
         currentTemp: 21,
         minTemp: 18,
@@ -2683,6 +2706,22 @@
         renderLiquidTab();
       });
 
+      // Gel ratio inputs (fed by the ratio buttons)
+      const gelMaltoInput = document.getElementById('gel-input-malto');
+      const gelFructoseInput = document.getElementById('gel-input-fructose');
+      if (gelMaltoInput) {
+        gelMaltoInput.addEventListener('input', (e) => {
+          state.maltoRatio = Math.max(0, parseFloat(e.target.value) || 0);
+          renderGelTab();
+        });
+      }
+      if (gelFructoseInput) {
+        gelFructoseInput.addEventListener('input', (e) => {
+          state.fructoseRatio = Math.max(0, parseFloat(e.target.value) || 0);
+          renderGelTab();
+        });
+      }
+
       const liqMaltoInput = document.getElementById('liq-input-malto');
       if (liqMaltoInput) {
         liqMaltoInput.addEventListener('input', (e) => {
@@ -2778,12 +2817,10 @@
      setting its value and firing a normal 'input' event, so the page's own logic runs unchanged. */
   (function () {
     var CFG = [
-      { id: 'gel-input-duration',  kind: 'time', min: 15, max: 720, step: 5,    label: 'Gel ride duration' },
-      { id: 'gel-input-carbs-hr',  kind: 'num',  min: 0,  max: 160, step: 1,    label: 'Gel carbs per hour' },
-      { id: 'gel-input-malto',     kind: 'num',  min: 0,  max: 4,   step: 0.05, label: 'Maltodextrin part', dp: 2 },
-      { id: 'gel-input-fructose',  kind: 'num',  min: 0,  max: 4,   step: 0.05, label: 'Fructose part', dp: 2 },
-      { id: 'liq-input-duration',  kind: 'time', min: 15, max: 720, step: 5,    label: 'Liquid ride duration' },
-      { id: 'liq-input-carbs-hr',  kind: 'num',  min: 0,  max: 160, step: 1,    label: 'Liquid carbs per hour' }
+      { id: 'gel-input-duration',  kind: 'time', min: 15, max: 720, step: 15,    label: 'Gel ride duration' },
+      { id: 'gel-input-carbs-hr',  kind: 'num',  min: 0,  max: 150, step: 5,    label: 'Gel carbs per hour' },
+      { id: 'liq-input-duration',  kind: 'time', min: 15, max: 720, step: 15,    label: 'Liquid ride duration' },
+      { id: 'liq-input-carbs-hr',  kind: 'num',  min: 0,  max: 150, step: 5,    label: 'Liquid carbs per hour' }
     ];
 
     function readField(cfg, el) {
@@ -2851,6 +2888,150 @@
       btn.addEventListener('click', function () { set(panel.hidden); });
       set(false);
     })();
+  </script>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var fire = function (el, t) { el.dispatchEvent(new Event(t || 'input', { bubbles: true })); };
+    var minsOf = function (el) { var v = String(el.value || '').trim(); if (v.indexOf(':') > -1) { var p = v.split(':'); return (parseFloat(p[0]) || 0) * 60 + (parseFloat(p[1]) || 0); } return (parseFloat(v) || 0) * 60; };
+    var fmtT = function (m) { return Math.floor(m / 60) + ':' + ('0' + Math.round(m % 60)).slice(-2); };
+    var setText = function (el, t) { if (el && el.textContent !== t) el.textContent = t; };
+    var refreshers = []; function refreshAll() { refreshers.forEach(function (f) { f(); }); }
+
+    function group(title, opts, isOn, pick) {
+      var box = document.createElement('div'), t = document.createElement('div'), row = document.createElement('div');
+      t.className = 'chip-title'; t.textContent = title; row.className = 'chips'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', title);
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = o.label;
+        b.addEventListener('click', function () { pick(o); setTimeout(refreshAll, 0); }); o.el = b; row.appendChild(b);
+      });
+      box.appendChild(t); box.appendChild(row);
+      refreshers.push(function () { opts.forEach(function (o) { var on = isOn(o); o.el.classList.toggle('on', on); o.el.setAttribute('aria-pressed', String(on)); }); });
+      return box;
+    }
+    function paintSlider(field, isTime) {
+      var w = field.closest('.stepper-wrap'), s = w && w.nextElementSibling;
+      if (!s || !s.classList.contains('smooth-range')) return;
+      s.value = isTime ? minsOf(field) : (parseFloat(field.value) || 0);
+      s.style.setProperty('--p', Math.max(0, Math.min(100, (s.value - s.min) / (s.max - s.min) * 100)) + '%');
+    }
+    function hideSteppers(f) { var w = f.closest('.stepper-wrap'), b = w && w.querySelector('.stepper-btns'); if (b) b.style.display = 'none'; f.style.paddingRight = ''; }
+    var effort = function () { var e = $('weather-select-effort'); return e ? e.value : 'easy'; };
+
+    // Suggested carbs per hour from duration and effort zone (a starting point; the athlete can override)
+    function suggest(mins, eff) {
+      var h = mins / 60, base = h <= 1 ? 30 : h <= 3 ? 60 : h <= 4.5 ? 75 : 90;
+      var adj = { easy: 0, moderate: 15, hard: 30 }[eff] || 0;
+      return Math.max(30, Math.min(150, Math.round((base + adj) / 5) * 5));
+    }
+
+    var tabs = ['gel', 'liq'].map(function (p) { return { p: p, dur: $(p + '-input-duration'), carb: $(p + '-input-carbs-hr'), manual: false, applying: false }; });
+    tabs.forEach(function (t) {
+      if (!t.dur || !t.carb) return;
+      hideSteppers(t.dur); hideSteppers(t.carb);
+      var durBlock = t.dur.closest('.stepper-wrap').parentElement, carbBlock = t.carb.closest('.stepper-wrap').parentElement;
+      durBlock.parentElement.style.gridTemplateColumns = '1fr';
+      var dl = durBlock.querySelector('label'); if (dl) dl.textContent = 'Or set a custom time (15 min steps)';
+      var cl = carbBlock.querySelector('label'); if (cl) cl.textContent = 'Or set a custom amount (g/h, max 150)';
+      function apply() { t.applying = true; t.carb.value = suggest(minsOf(t.dur), effort()); fire(t.carb); t.applying = false; paintSlider(t.carb, false); refreshAll(); }
+      t.apply = apply;
+
+      var rides = [{ label: 'Coffee ride<small>2 h</small>', h: 2 }, { label: 'Fondo<small>4 h</small>', h: 4 }, { label: 'Epic<small>6 h</small>', h: 6 }];
+      durBlock.before(group('Ride duration', rides, function (o) { return Math.abs(minsOf(t.dur) - o.h * 60) < 0.5; }, function (o) { t.manual = false; t.dur.value = fmtT(o.h * 60); fire(t.dur); paintSlider(t.dur, true); }));
+      var eb = $(t.p === 'gel' ? 'weather-select-effort' : 'liq-weather-select-effort'); eb = eb && eb.closest('.surface-subtle');
+      if (eb) durBlock.after(eb);
+      var amounts = [30, 60, 90, 120].map(function (v) { return { label: v + '<small>g/h</small>', v: v }; });
+      carbBlock.before(group('Carbs per hour', amounts, function (o) { return parseFloat(t.carb.value) === o.v; }, function (o) { t.carb.value = o.v; fire(t.carb); paintSlider(t.carb, false); }));
+
+      t.dur.addEventListener('input', function () { if (!t.manual) apply(); refreshAll(); });
+      t.carb.addEventListener('input', function () { if (!t.applying) t.manual = true; refreshAll(); });
+    });
+    ['weather-select-effort', 'liq-weather-select-effort'].forEach(function (id) {
+      var s = $(id); if (s) s.addEventListener('change', function () { tabs.forEach(function (t) { if (t.apply) { t.manual = false; t.apply(); } }); });
+    });
+
+    // Ratio buttons
+    var RATIOS = [{ label: '1 : 0.8<small>Gel default</small>', m: 1, f: 0.8 }, { label: '1 : 1<small>Even split</small>', m: 1, f: 1 }, { label: '2 : 1<small>Glucose heavy</small>', m: 2, f: 1 }];
+    [['gel-input-malto', 'gel-input-fructose'], ['liq-input-malto', 'liq-input-fructose']].forEach(function (ids) {
+      var m = $(ids[0]), f = $(ids[1]); if (!m || !f) return;
+      var grid = m.closest('.grid'); grid.style.display = 'none';
+      grid.before(group('Maltodextrin : fructose', RATIOS.map(function (r) { return { label: r.label, m: r.m, f: r.f }; }),
+        function (o) { return Math.abs(parseFloat(m.value) - o.m) < 0.001 && Math.abs(parseFloat(f.value) - o.f) < 0.001; },
+        function (o) { m.value = o.m; f.value = o.f; fire(m); fire(f); }));
+    });
+    var sw = $('liq-sugar-controls-wrap');
+    if (sw) { var n = document.createElement('p'); n.className = 'text-[11px] text-slate-500 dark:text-slate-400'; n.textContent = 'Table sugar is already 1 : 1 glucose to fructose, so no ratio is needed.'; sw.prepend(n); }
+
+    // Bottle size buttons
+    var bc = $('liq-bottles-container');
+    if (bc) {
+      var sizes = [{ label: '500<small>ml</small>', v: 500 }, { label: '650<small>ml</small>', v: 650 }, { label: '750<small>ml</small>', v: 750 }, { label: '1 L<small>1000 ml</small>', v: 1000 }];
+      var sl = function () { return Array.prototype.slice.call(bc.querySelectorAll('input[type="range"]')); };
+      bc.before(group('Quick size (all bottles)', sizes, function (o) { var a = sl(); return a.length && a.every(function (s) { return +s.value === o.v; }); }, function (o) { sl().forEach(function (s) { s.value = o.v; fire(s); }); }));
+      new MutationObserver(function () { refreshAll(); }).observe(bc, { childList: true });
+      bc.addEventListener('input', refreshAll);
+    }
+
+    // Liquid: scaled batch recipe card
+    var tb = $('liq-recipe-tbody'), card = tb && tb.closest('.print-card');
+    if (card) {
+      var h2 = card.querySelector('h2');
+      Array.prototype.forEach.call(h2.childNodes, function (nd) { if (nd.nodeType === 3 && nd.textContent.trim()) nd.textContent = 'Scaled Batch Recipe'; });
+      var sub = card.querySelector('p'); if (sub) sub.id = 'liq-recipe-sub';
+      var pill = $('liq-summary-powders'), btns = document.createElement('div');
+      btns.className = 'flex flex-wrap items-center gap-2 no-print';
+      btns.innerHTML = '<button id="btn-copy-liq-recipe" type="button" class="px-3.5 py-1.5 rounded-xl border surface-subtle text-xs font-bold hover:border-indigo-400 transition cursor-pointer whitespace-nowrap">Copy Recipe Text</button><button id="btn-print-liq-recipe" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer whitespace-nowrap">Print / Save PDF</button>';
+      pill.after(btns);
+      var tile = function (k, label) { return '<div data-kpi="' + k + '" class="p-3.5 rounded-xl surface-card border space-y-1"><div class="text-xs font-semibold text-slate-500 dark:text-slate-400">' + label + '</div><div id="liq-kpi-' + k + '" class="text-2xl font-extrabold tabular-nums">–</div><div id="liq-kpi-' + k + '-sub" class="text-xs text-slate-500 dark:text-slate-400">&nbsp;</div></div>'; };
+      var tiles = document.createElement('div'); tiles.className = 'surface-subtle border rounded-2xl p-4';
+      tiles.innerHTML = '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' + tile('volume', 'Final Drink Volume') + tile('carbs', 'Final Carbs') + tile('time', 'Ride Duration') + tile('rate', 'Carbs Per Hour') + '</div>';
+      tb.closest('.overflow-x-auto').before(tiles);
+      var fill = function () {
+        var vol = ($('liq-allocation-summary').textContent || '').replace(/\s*total drink/i, '').trim() || '–';
+        var carbs = ($('liq-stat-total-carbs').textContent || '').trim() || '–', mins = minsOf($('liq-input-duration'));
+        setText($('liq-kpi-volume'), vol); setText($('liq-kpi-volume-sub'), ($('liq-mix-summary').textContent || '').trim() || '\u00a0');
+        setText($('liq-kpi-carbs'), carbs); setText($('liq-kpi-carbs-sub'), 'Strength ' + ($('liq-stat-carb-pct').textContent || '').trim());
+        setText($('liq-kpi-time'), fmtT(mins)); setText($('liq-kpi-time-sub'), (mins / 60).toFixed(2) + ' hours total');
+        setText($('liq-kpi-rate'), (parseFloat($('liq-input-carbs-hr').value) || 0) + ' g/h'); setText($('liq-kpi-rate-sub'), 'Fluid ' + ($('liq-stat-fluid-hr').textContent || '').trim());
+        setText($('liq-recipe-sub'), 'Scaled for ' + vol + ' of drink with ' + carbs + ' carbs. Dissolve powders or sugar in warm water first, add lemon and salts, then top up to volume.');
+      };
+      var q = false; new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; fill(); }); }).observe(document.body, { subtree: true, childList: true, characterData: true });
+      fill();
+    }
+
+    // Print only the recipe card, and copy the recipe as text
+    function printSection(sec) {
+      var chain = []; for (var n = sec.parentElement; n && n !== document.body; n = n.parentElement) chain.push(n);
+      chain.forEach(function (x) { x.classList.add('print-chain'); }); sec.classList.add('print-target'); document.body.classList.add('print-one');
+      var root = document.documentElement, dark = root.classList.contains('dark'); if (dark) root.classList.remove('dark');
+      function done() { chain.forEach(function (x) { x.classList.remove('print-chain'); }); sec.classList.remove('print-target'); document.body.classList.remove('print-one'); if (dark) root.classList.add('dark'); window.removeEventListener('afterprint', done); }
+      window.addEventListener('afterprint', done); setTimeout(function () { window.print(); }, 60);
+    }
+    function recipeText(sec, title) {
+      var p = sec.querySelector('h2'); p = p && p.parentElement.querySelector('p');
+      var rows = Array.prototype.map.call(sec.querySelectorAll('tbody tr'), function (tr) {
+        var c = Array.prototype.map.call(tr.children, function (td) { return td.textContent.replace(/\s+/g, ' ').trim(); });
+        return /^0(\.0+)? ?(g|mg|ml)?$/.test(c[2] || '0') ? '' : c[0] + ': ' + c[2];
+      }).filter(Boolean);
+      return title + '\n' + (p ? p.textContent.replace(/\s+/g, ' ').trim() : '') + '\n\n' + rows.join('\n');
+    }
+    function wire(printId, copyId, title) {
+      var pb = $(printId), cb = $(copyId); if (!pb) return; var sec = pb.closest('section') || pb.closest('.print-card');
+      pb.addEventListener('click', function () { printSection(sec); });
+      if (cb) cb.addEventListener('click', function () {
+        var txt = recipeText(sec, title), orig = cb.textContent;
+        var ok = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = orig; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok);
+        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); }
+      });
+    }
+    wire('btn-print-gel-recipe', 'btn-copy-gel-recipe', 'Gel batch recipe');
+    wire('btn-print-liq-recipe', 'btn-copy-liq-recipe', 'Drink mix batch recipe');
+
+    tabs.forEach(function (t) { if (t.apply) t.apply(); });
+    refreshAll();
+  })();
   </script>
 </body>
 </html>

@@ -332,6 +332,14 @@
       .print-target, .print-target * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { margin: 12mm; }
     }
+
+    /* ===== Master card for the three input cards ===== */
+    section.border-2, div.border-2.surface-card { background: var(--sub) !important; border: 1px solid var(--line) !important; padding: 1.25rem !important; border-radius: 26px !important; box-shadow: 0 1px 2px rgba(20,30,60,.05), 0 12px 28px -16px rgba(20,30,60,.2) !important; }
+    .dark section.border-2, .dark div.border-2.surface-card { box-shadow: none !important; }
+    section.border-2 > div:first-child, div.border-2.surface-card > div:first-child { border: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 0 0.15rem 0.9rem !important; margin-bottom: 0.25rem; }
+    section.border-2 > div:first-child > span:first-child, div.border-2.surface-card > div:first-child > span:first-child { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
+    section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 20px !important; box-shadow: none !important; padding: 1.1rem !important; }
+    @media (min-width: 1024px) { section.border-2 .grid > .surface-card:not(:first-child), div.border-2.surface-card .grid > .surface-card:not(:first-child) { border-left: 1px solid var(--line) !important; } }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -420,7 +428,7 @@
                 Now <strong id="weather-current-temp" class="text-slate-900 dark:text-white font-bold">21°C</strong> · <span id="weather-condition-label" class="font-medium text-amber-700 dark:text-amber-300">Light Rain</span> · Min <strong id="weather-min-temp" class="font-semibold">18°C</strong> / Max <strong id="weather-max-temp" class="font-semibold">25°C</strong>
               </p>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                <span id="weather-location-label">Doncaster, Victoria</span> · Updated <span id="weather-updated-time">7:43 PM</span>
+                <span id="weather-location-label">Location not set</span> · Updated <span id="weather-updated-time">–</span>
               </p>
             </div>
           </div>
@@ -523,10 +531,10 @@
       <section aria-label="Gel Fueling Inputs" class="surface-card rounded-3xl p-4 sm:p-6 border-2 border-indigo-500/30 dark:border-indigo-400/30 shadow-md space-y-4 print-card">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100 dark:border-indigo-900/60">
           <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Gel Batch Inputs
+            Build Your Batch
           </span>
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Duration, Flasks &amp; Formulation
+            Ride, flasks &amp; mix
           </span>
         </div>
 
@@ -957,7 +965,7 @@
                 Now <strong data-weather-current class="text-slate-900 dark:text-white font-bold">21°C</strong> · <span data-weather-condition class="font-medium text-amber-700 dark:text-amber-300">Light Rain</span> · Min <strong data-weather-min class="font-semibold">18°C</strong> / Max <strong data-weather-max class="font-semibold">25°C</strong>
               </p>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                <span data-weather-location>Doncaster, Victoria</span> · Updated <span data-weather-updated>7:43 PM</span>
+                <span data-weather-location>Location not set</span> · Updated <span data-weather-updated>–</span>
               </p>
             </div>
           </div>
@@ -1060,10 +1068,10 @@
       <div class="surface-card rounded-3xl p-4 sm:p-6 border-2 border-indigo-500/30 dark:border-indigo-400/30 shadow-md space-y-4 print-card">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-indigo-100 dark:border-indigo-900/60">
           <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Ride &amp; Bottle Inputs
+            Build Your Batch
           </span>
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Drink Mix Setup
+            Ride, bottles &amp; mix
           </span>
         </div>
 
@@ -1477,7 +1485,7 @@
         predictedTemp: 21,
         humidity: 88,
         condition: 'Light Rain',
-        updatedTime: '7:43 PM',
+        updatedTime: '–',
         isPredictedDate: false
       },
       // Liquid carbs tab state
@@ -1622,11 +1630,41 @@
       `;
     }
 
+    // Location: ask the browser where the athlete is; fall back to Doncaster if unavailable or refused
+    const DEFAULT_LOC = { lat: -37.7885, lon: 145.1245, name: 'Doncaster, Victoria (default)' };
+    let userLoc = null;
+    function getUserLocation() {
+      if (userLoc) return Promise.resolve(userLoc);
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) { resolve(DEFAULT_LOC); return; }
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          const lat = pos.coords.latitude, lon = pos.coords.longitude;
+          let name = 'Your location';
+          try {
+            const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+            if (r.ok) {
+              const d = await r.json();
+              const place = d.city || d.locality;
+              if (place) name = d.principalSubdivision ? `${place}, ${d.principalSubdivision}` : place;
+            }
+          } catch (e) { /* keep generic name */ }
+          userLoc = { lat, lon, name };
+          resolve(userLoc);
+        }, () => resolve(DEFAULT_LOC), { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+      });
+    }
+    function setLocationLabels(name) {
+      document.querySelectorAll('#weather-location-label, [data-weather-location]').forEach((el) => { if (el.textContent !== name) el.textContent = name; });
+    }
+
     async function fetchLiveForecast() {
-      showStatusBanner('Fetching latest forecast for Doncaster, VIC...');
+      showStatusBanner('Finding your location...');
+      const loc = await getUserLocation();
+      setLocationLabels(loc.name);
+      showStatusBanner(`Fetching latest forecast for ${loc.name}...`);
       try {
-        const lat = -37.7885;
-        const lon = 145.1245;
+        const lat = loc.lat;
+        const lon = loc.lon;
         const dateStr = state.rideDate || todayStr;
         const isSelectedDateToday = dateStr === todayStr;
 
@@ -2460,6 +2498,11 @@
           syncDateFields();
           fetchLiveForecast();
         });
+      }
+
+      // If location permission was already granted, load the forecast straight away (no prompt)
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') fetchLiveForecast(); }).catch(() => {});
       }
 
       // Refresh Weather Button Listeners

@@ -1543,7 +1543,7 @@
     </section>
 
     <!-- Help & Read-Me -->
-    <section aria-label="Help & Read-Me" class="surface-card rounded-3xl p-5 sm:p-6 border shadow-sm space-y-3 print-card">
+    <section aria-label="Help & Notes" class="surface-card rounded-3xl p-5 sm:p-6 border shadow-sm space-y-3 print-card">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0" aria-hidden="true">
@@ -1553,26 +1553,27 @@
               <circle cx="12" cy="17.2" r="0.7" fill="currentColor" />
             </svg>
           </div>
-          <h2 class="text-base sm:text-lg font-extrabold leading-tight">Help &amp; Read-Me</h2>
+          <h2 class="text-base sm:text-lg font-extrabold leading-tight">Help &amp; Notes</h2>
         </div>
         <button
           id="btn-toggle-readme"
           type="button"
           class="text-xs font-bold px-3 py-1.5 rounded-lg surface-subtle border hover:border-indigo-400 transition cursor-pointer no-print shrink-0"
+          aria-expanded="false"
+          aria-controls="readme-content"
         >
-          Collapse / Expand
+          Expand
         </button>
       </div>
-      <div id="readme-content" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
-        <p>
-          <strong>Spreadsheet Model:</strong> Calculated against a 120 g base carb batch (66.70 g Maltodextrin + 53.30 g Fructose + 4.00 g Pectin + 80.00 g Water) yielding ~150 ml gel volume per 115–120 g carbs.
-        </p>
-        <p>
-          <strong>Duration formats:</strong> Enter ride time as <code>H:MM</code> (e.g., <code>3:30</code> for 3.5 hours) or decimal hours (e.g., <code>3.5</code>).
-        </p>
-        <p>
-          <strong>Electrolyte conversions:</strong> Sodium citrate is calculated at ~23% elemental sodium by mass.
-        </p>
+      <div id="readme-content" class="hidden text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+        <p><strong>How amounts are calculated:</strong> Recipes scale from a base batch of 120 g carbohydrate powders (66.7 g maltodextrin and 53.3 g fructose) plus 4 g pectin and 80 g water, which makes about 150 ml of gel. Your Total Carbs sets the scale, and every ingredient follows it.</p>
+        <p><strong>Suggested Carbs / Hour:</strong> The app suggests a rate from your Ride Duration and effort zone, from about 30 g/h on short rides up to 90 g/h on long ones. Zone 3 adds 15 g/h and Zone 4+ adds 30 g/h. It is a starting point, so use the buttons or slider to set your own. Rates above 60 g/h work best with a mix of maltodextrin and fructose, and only if your stomach is used to it.</p>
+        <p><strong>Ratios:</strong> Maltodextrin : fructose of 1 : 0.8 is the default. 1 : 1 is an even split and 2 : 1 is glucose-heavy. Sugar Water + Lemon uses ordinary table sugar, which is already half glucose and half fructose, so it needs no ratio.</p>
+        <p><strong>Gel thickness:</strong> Thin uses more water, so the batch makes more volume. Thick uses less water and a little more pectin, so it makes less.</p>
+        <p><strong>Weather &amp; Hydration:</strong> The app uses your location and ride date to fetch a forecast. If you decline location access it falls back to a default location. Conditions are Cool (under 15°C), Mild (15-25°C) and Hot (over 25°C). Fluid is estimated at 500, 650 or 850 ml/hr for those conditions, plus up to 100 ml/hr for harder zones. Sodium starts at 350 mg/hr in Zone 2, 500 in Zone 3 and 700 in Zone 4+, then adds 150 above 25°C or takes off 100 below 15°C. Apply Sodium changes the sodium target only.</p>
+        <p><strong>Sodium and BCAAs:</strong> Sodium is added as sodium citrate, which is about 23% sodium by weight, so 1,000 mg of sodium is roughly 4.3 g of sodium citrate. BCAAs on the Gels tab scale with the batch size.</p>
+        <p><strong>Time and containers:</strong> Pick a ride preset, use the slider (15 minute steps), or type a time such as <code>3:30</code> or <code>3.5</code> hours. Quick size buttons set every active flask or bottle, and each has its own slider for fine tuning. The app warns you if the batch will not fit.</p>
+        <p><strong>Estimates only:</strong> These figures follow general sports nutrition ranges and are not medical advice. Try new fuel in training before race day and adjust to how you feel.</p>
       </div>
     </section>
 
@@ -1870,7 +1871,7 @@
       const relevantTemp = state.weatherData.isPredictedDate ? state.weatherData.predictedTemp : state.weatherData.currentTemp;
 
       // Adjust for temperature if known
-      if (relevantTemp > 28) baseNa += 150;
+      if (relevantTemp > 25) baseNa += 150;
       else if (relevantTemp < 15) baseNa -= 100;
 
       const totalNa = Math.round(baseNa * hrs);
@@ -3117,6 +3118,20 @@
       bc.addEventListener('input', refreshAll);
     }
 
+    // Flask size buttons: set the size of every ticked flask (or all flasks if none are ticked)
+    var fc = $('pouch-sizes-container');
+    if (fc) {
+      var fsizes = [150, 250, 350, 500].map(function (v) { return { label: v + '<small>ml</small>', v: v }; });
+      var fsl = function () {
+        var all = Array.prototype.slice.call(fc.querySelectorAll('input[type="range"]'));
+        var on = all.filter(function (x) { var c = x.parentElement.parentElement.querySelector('input[type="checkbox"]'); return c && c.checked; });
+        return on.length ? on : all;
+      };
+      fc.before(group('Quick size (active flasks)', fsizes, function (o) { var a = fsl(); return a.length && a.every(function (x) { return +x.value === o.v; }); }, function (o) { fsl().forEach(function (x) { x.value = o.v; fire(x); }); }));
+      new MutationObserver(function () { refreshAll(); }).observe(fc, { childList: true });
+      fc.addEventListener('input', refreshAll); fc.addEventListener('change', refreshAll);
+    }
+
     // Liquid: scaled batch recipe card
     var tb = $('liq-recipe-tbody'), card = tb && tb.closest('.print-card');
     if (card) {
@@ -3280,5 +3295,44 @@
   })();
   </script>
 
+
+
+
+  <script>
+  /* Collapsible input panels: tap a panel's heading row to fold it away */
+  (function () {
+    var heads = [];
+    var cards = document.querySelectorAll('section.border-2 .grid > .surface-card, div.border-2.surface-card .grid > .surface-card');
+    cards.forEach(function (card) {
+      // Cards wrap their content in one inner div, so walk down to the container whose first child is the heading row
+      var box = card, head = box.firstElementChild;
+      while (head && box.children.length === 1 && head.children.length > 1) { box = head; head = box.firstElementChild; }
+      if (!head || box.children.length < 2) return;
+      head.classList.add('collapsible-head'); heads.push(head);
+      function toggle(e) {
+        if (!document.documentElement.classList.contains('m') || e.target.closest('button, input, select, a')) return;
+        var collapsed = box.classList.toggle('is-collapsed');
+        head.setAttribute('aria-expanded', String(!collapsed));
+      }
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+    });
+    // Headings only act as fold-away buttons in the mobile layout
+    function sync() {
+      var on = document.documentElement.classList.contains('m');
+      heads.forEach(function (h) {
+        if (on) { h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', String(!h.parentElement.classList.contains('is-collapsed'))); }
+        else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
+      });
+    }
+    sync(); new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  })();
+  </script>
+
+  
+
+  
+
+  
 </body>
 </html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel Planner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; color: #1A1633; background: #F3F2FA; }
+    a { color: #4F36E0; font-weight: 600; }
+    @media (prefers-color-scheme: dark) { body { color: #EFEDFB; background: #0E0C1F; } a { color: #B3A9FF; } }
+  </style>
+  <script>
+    // Pick a version. Override with ?view=phone or ?view=desktop
+    (function () {
+      var forced = new URLSearchParams(location.search).get('view');
+      var phone = window.matchMedia('(max-width: 820px) and (pointer: coarse)').matches;
+      var target = (forced === 'phone' || forced === 'desktop') ? forced : (phone ? 'phone' : 'desktop');
+      location.replace(target + '.html');   // relative path, so it works under github.io/<repo>/
+    })();
+  </script>
+</head>
+<body>
+  <p>Opening Fuel Planner…<br>
+    If nothing happens, choose a version:
+    <a href="desktop.html">Desktop</a> · <a href="phone.html">Phone</a></p>
+</body>
+</html>

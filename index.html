@@ -9,11 +9,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Cycling Fuel Planner">
   <script>
-    // Choose the layout before the page draws: mobile up to 820px wide, or on touch devices up to 1024px.
+    // Choose the layout before the page draws: mobile layout for phones (up to 700px wide, or a touch device held
+    // sideways with a short screen); tablets and computers get the wide layout.
     // Add ?view=mobile or ?view=desktop to the address to force one.
     (function () {
       var forced = new URLSearchParams(location.search).get('view');
-      var narrow = window.matchMedia('(max-width: 820px)'), touch = window.matchMedia('(pointer: coarse) and (max-width: 1024px)');
+      var narrow = window.matchMedia('(max-width: 700px)'), touch = window.matchMedia('(pointer: coarse) and (max-height: 500px)');
       function apply() { document.documentElement.classList.toggle('m', forced === 'mobile' ? true : forced === 'desktop' ? false : (narrow.matches || touch.matches)); }
       apply(); narrow.addEventListener('change', apply); touch.addEventListener('change', apply);
     })();

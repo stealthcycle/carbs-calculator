@@ -554,6 +554,31 @@
     html.m header.banner { display: flex !important; align-items: flex-start; gap: 0.8rem; }
     html.m header.banner .banner-art { position: static !important; height: 4.4rem !important; width: auto !important; }
     html.m .banner h1, html.m .banner p { padding-right: 0 !important; }
+    /* ===== Compact header: logo + name left, buttons top right ===== */
+    header.banner { padding: 0.7rem 1rem !important; align-items: center !important; gap: 0.85rem !important; }
+    .banner-art { height: 3.7rem !important; margin: 0 !important; align-self: center; }
+    .banner h1 { margin: 0; }
+    .banner p { margin: 0.15rem 0 0 !important; font-size: 0.82rem !important; line-height: 1.3; }
+    .banner-text { flex: 1 1 auto; min-width: 0; }
+    .banner-actions { margin: 0 0 0 auto !important; align-self: flex-start; flex: none; display: flex; gap: 0.45rem; }
+    .banner-actions button { height: 2.25rem; min-height: 2.25rem !important; padding: 0 0.95rem !important; border-radius: 999px !important; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font-size: 0.8rem !important; font-weight: 700; color: #fff; background: rgba(255,255,255,.16) !important; border: 1.5px solid rgba(255,255,255,.55) !important; cursor: pointer; white-space: nowrap; }
+    .banner-actions button:hover { background: rgba(255,255,255,.28) !important; }
+    .banner-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .banner-actions button svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    html.m header.banner { padding: 0.65rem 0.75rem !important; gap: 0.65rem !important; align-items: center !important; }
+    html.m header.banner .banner-art { height: 3rem !important; }
+    html.m .banner h1 { font-size: 1.12rem !important; line-height: 1.15; }
+    html.m .banner p { font-size: 0.72rem !important; }
+    html.m .banner-actions { gap: 0.35rem; }
+    html.m .banner-actions button { width: 2.3rem; height: 2.3rem; min-height: 2.3rem !important; padding: 0 !important; }
+    html.m .banner-actions .lbl { display: none; }
+    /* How to use popup content */
+    .howto-copy { font-size: 0.92rem; line-height: 1.5; color: var(--ink); }
+    .howto-copy p { margin: 0.35rem 0 0.6rem; color: var(--muted); }
+    .howto-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+    .howto-steps li { counter-increment: step; position: relative; padding: 0.1rem 0 0.1rem 2.2rem; margin: 0.7rem 0; }
+    .howto-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--brand); color: #fff; font-size: 0.78rem; font-weight: 800; display: grid; place-items: center; }
+    .howto-steps strong { color: var(--ink); }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
@@ -565,21 +590,10 @@
       <div class="banner-text">
         <h1>Cycling Fuel Planner</h1>
         <p>Create fuel plans, gel batches and drink mixes for any ride.</p>
-        <div class="banner-actions no-print">
-          <button id="btn-howto" type="button" aria-expanded="false" aria-controls="howto-panel">How to use <span class="howto-sign" aria-hidden="true">+</span></button>
-          <button id="btn-theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode</button>
-        </div>
-        <div id="howto-panel" class="howto-body no-print" hidden>
-          <p>This app helps cyclists and endurance athletes plan homemade gels and carb drinks, so they can fuel properly for training and events.</p>
-          <ol>
-            <li><strong>Pick a tab.</strong> Gels for flask-ready gels, or Drinks for carb drinks in bottles. For drinks you can use a maltodextrin and fructose mix, or choose Sugar Water + Lemon: just table sugar and lemon, no special powders needed.</li>
-            <li><strong>Enter your ride.</strong> Pick Coffee ride, Fondo or Epic, or set a custom time. Choose your effort zone and the app suggests carbs per hour, which you can change.</li>
-            <li><strong>Set the mix.</strong> Choose a maltodextrin-to-fructose ratio (1 : 0.8, 1 : 1 or 2 : 1) and, for gels, how thin or thick you want them.</li>
-            <li><strong>Add your containers.</strong> Set the number and size of your flasks or bottles. The app warns you if the batch won't fit.</li>
-            <li><strong>Check the forecast (optional).</strong> For hot rides the app suggests extra sodium, which you can add to the plan.</li>
-            <li><strong>Make it.</strong> Weigh out the quantities in the recipe, mix and fill. Print or copy the recipe card to take with you.</li>
-          </ol>
-        </div>
+      </div>
+      <div class="banner-actions no-print">
+        <button id="btn-howto" type="button" aria-haspopup="dialog" aria-label="How to use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg><span class="lbl">How to use</span></button>
+        <button id="btn-theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Light mode</span></button>
       </div>
     </header>
 
@@ -2992,7 +3006,7 @@
       const themeToggleBtn = document.getElementById('btn-theme-toggle');
       themeToggleBtn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        themeToggleBtn.innerHTML = isDark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light mode' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark mode';
+        themeToggleBtn.innerHTML = isDark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Light mode</span>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Dark mode</span>';
       });
 
       // Initial Sync & Render
@@ -3071,14 +3085,17 @@
   </script>
 
   <script>
-    // How to use: toggle panel; closed by default
-    (function () {
-      var btn = document.getElementById('btn-howto'), panel = document.getElementById('howto-panel');
-      if (!btn || !panel) return;
-      function set(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.howto-sign').textContent = open ? '\u2013' : '+'; }
-      btn.addEventListener('click', function () { set(panel.hidden); });
-      set(false);
-    })();
+    // How to use popup (waits for the page so the popup markup at the end of <body> exists)
+    function initHowTo() {
+      var btn = document.getElementById('btn-howto'), modal = document.getElementById('howto-modal');
+      if (!btn || !modal) return;
+      function open() { modal.hidden = false; document.body.style.overflow = 'hidden'; modal.querySelector('.wxm-close').focus(); }
+      function close() { if (modal.hidden) return; modal.hidden = true; document.body.style.overflow = ''; btn.focus(); }
+      btn.addEventListener('click', open);
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.wxm-close')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHowTo); else initHowTo();
   </script>
 
   <script>
@@ -3418,5 +3435,22 @@
   
 
   
+
+  <div id="howto-modal" class="wxm no-print" hidden role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <div class="wxm-panel">
+      <div class="wxm-head"><h3 id="howto-title">How to use</h3><button type="button" class="wxm-close" aria-label="Close">&times;</button></div>
+      <div class="howto-copy">
+          <p>This app helps cyclists and endurance athletes plan homemade gels and carb drinks, so they can fuel properly for training and events.</p>
+          <ol class="howto-steps">
+            <li><strong>Pick a tab.</strong> Gels for flask-ready gels, or Drinks for carb drinks in bottles. For drinks you can use a maltodextrin and fructose mix, or choose Sugar Water + Lemon: just table sugar and lemon, no special powders needed.</li>
+            <li><strong>Enter your ride.</strong> Pick Coffee ride, Fondo or Epic, or set a custom time. Choose your effort zone and the app suggests carbs per hour, which you can change.</li>
+            <li><strong>Set the mix.</strong> Choose a maltodextrin-to-fructose ratio (1 : 0.8, 1 : 1 or 2 : 1) and, for gels, how thin or thick you want them.</li>
+            <li><strong>Add your containers.</strong> Set the number and size of your flasks or bottles. The app warns you if the batch won't fit.</li>
+            <li><strong>Check the forecast (optional).</strong> For hot rides the app suggests extra sodium, which you can add to the plan.</li>
+            <li><strong>Make it.</strong> Weigh out the quantities in the recipe, mix and fill. Print or copy the recipe card to take with you.</li>
+          </ol>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -419,7 +419,11 @@
     .wxh-card { border: 1.5px solid color-mix(in srgb, var(--wc) 50%, var(--line)); background: color-mix(in srgb, var(--wc) 11%, var(--card)); box-shadow: inset 5px 0 0 var(--wc); border-radius: 16px; padding: 0.8rem 0.9rem 0.7rem 1.1rem; }
     .wxh-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
     .wxh-title { font-size: 0.95rem; font-weight: 800; color: var(--wct); }
-    .wxh-band { font-size: 0.8rem; font-weight: 700; color: var(--wct); }
+    .wxh-band { font-size: 0.95rem; font-weight: 800; color: var(--wct); white-space: nowrap; }
+    .wxh-loc { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; font-size: 0.74rem; color: var(--muted); min-width: 0; }
+    .wxh-loc svg { width: 0.85rem; height: 0.85rem; flex: none; }
+    .wxh-locname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wxh[data-cond="none"] .wxh-loc { display: none; }
     .wxh-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.65rem; }
     .wxh-mlabel { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 600; color: var(--muted); line-height: 1.2; }
     .wxh-mlabel svg { width: 0.95rem; height: 0.95rem; flex: none; color: var(--wct); }
@@ -437,6 +441,19 @@
     .wxh-empty p { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.6rem; }
     .wxh[data-cond="none"] .wxh-empty { display: block; }
     .wxh[data-cond="none"] .wxh-metrics, .wxh[data-cond="none"] .wxh-apply, .wxh[data-cond="none"] .wxh-foot { display: none; }
+    .wxh-link { background: none; border: 0; padding: 0; font-size: 0.74rem; font-weight: 700; color: var(--wct); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+    .wxh-change { margin-left: auto; }
+    .wxh-alt { margin-left: 0.8rem; }
+    .wxh-find { margin-top: 0.6rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .wxh-find[hidden] { display: none; }
+    .wxh-findrow { display: flex; gap: 0.4rem; }
+    .wxh-q { flex: 1; min-width: 0; height: 2.1rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 0.8rem; font-size: 0.85rem; background: var(--sub); color: var(--ink); }
+    .wxh-results { display: grid; gap: 0.25rem; margin-top: 0.4rem; }
+    .wxh-result { text-align: left; padding: 0.45rem 0.65rem; border-radius: 10px; border: 1px solid var(--line); background: var(--sub); color: var(--ink); font-size: 0.8rem; cursor: pointer; }
+    .wxh-result:hover { border-color: var(--wcb); }
+    .wxh-findmsg { font-size: 0.74rem; color: var(--muted); margin-top: 0.35rem; }
+    .wxh-findmsg:empty { display: none; }
+    .wxh-mine { margin-top: 0.4rem; }
     .wxm { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,14,30,.55); }
     .wxm[hidden] { display: none; }
     .wxm-panel { width: min(92vw, 26rem); max-height: 88vh; overflow: auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.25rem 1.25rem; box-shadow: 0 24px 60px -16px rgba(0,0,0,.5); }
@@ -1328,7 +1345,7 @@
 
               <div class="flex items-center justify-between gap-2 surface-subtle border rounded-xl px-3 py-1.5">
                 <span class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                  Active Bottles: <span id="liq-bottle-count-label" class="font-extrabold">2</span> / 4
+                  Active Bottles: <span id="liq-bottle-count-label" class="font-extrabold">2</span> / 8
                 </span>
                 <div class="flex items-center gap-1.5 no-print">
                   <button
@@ -1568,9 +1585,9 @@
       <div id="readme-content" class="hidden text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
         <p><strong>How amounts are calculated:</strong> Recipes scale from a base batch of 120 g carbohydrate powders (66.7 g maltodextrin and 53.3 g fructose) plus 4 g pectin and 80 g water, which makes about 150 ml of gel. Your Total Carbs sets the scale, and every ingredient follows it.</p>
         <p><strong>Suggested Carbs / Hour:</strong> The app suggests a rate from your Ride Duration and effort zone, from about 30 g/h on short rides up to 90 g/h on long ones. Zone 3 adds 15 g/h and Zone 4+ adds 30 g/h. It is a starting point, so use the buttons or slider to set your own. Rates above 60 g/h work best with a mix of maltodextrin and fructose, and only if your stomach is used to it.</p>
-        <p><strong>Ratios:</strong> Maltodextrin : fructose of 1 : 0.8 is the default. 1 : 1 is an even split and 2 : 1 is glucose-heavy. Sugar Water + Lemon uses ordinary table sugar, which is already half glucose and half fructose, so it needs no ratio.</p>
+        <p><strong>Ratios:</strong> Maltodextrin : fructose of 1 : 0.8 is the default. 1 : 1 is an even split and 2 : 1 is glucose-heavy. Sugar Water + Lemon uses ordinary table sugar, which is already half glucose and half fructose, so it needs no ratio. Lemon juice scales with the total drink volume and the amount of sugar.</p>
         <p><strong>Gel thickness:</strong> Thin uses more water, so the batch makes more volume. Thick uses less water and a little more pectin, so it makes less.</p>
-        <p><strong>Weather &amp; Hydration:</strong> The app uses your location and ride date to fetch a forecast. If you decline location access it falls back to a default location. Conditions are Cool (under 15°C), Mild (15-25°C) and Hot (over 25°C). Fluid is estimated at 500, 650 or 850 ml/hr for those conditions, plus up to 100 ml/hr for harder zones. Sodium starts at 350 mg/hr in Zone 2, 500 in Zone 3 and 700 in Zone 4+, then adds 150 above 25°C or takes off 100 below 15°C. Apply Sodium changes the sodium target only.</p>
+        <p><strong>Weather &amp; Hydration:</strong> The app uses your location and ride date to fetch a forecast. If location is blocked, search for a town or city instead. The app remembers the place you pick on that device. Conditions are Cool (under 15°C), Mild (15-25°C) and Hot (over 25°C). Fluid is estimated at 500, 650 or 850 ml/hr for those conditions, plus up to 100 ml/hr for harder zones. Sodium starts at 350 mg/hr in Zone 2, 500 in Zone 3 and 700 in Zone 4+, then adds 150 above 25°C or takes off 100 below 15°C. Apply Sodium changes the sodium target only.</p>
         <p><strong>Sodium and BCAAs:</strong> Sodium is added as sodium citrate, which is about 23% sodium by weight, so 1,000 mg of sodium is roughly 4.3 g of sodium citrate. BCAAs on the Gels tab scale with the batch size.</p>
         <p><strong>Time and containers:</strong> Pick a ride preset, use the slider (15 minute steps), or type a time such as <code>3:30</code> or <code>3.5</code> hours. Quick size buttons set every active flask or bottle, and each has its own slider for fine tuning. The app warns you if the batch will not fit.</p>
         <p><strong>Estimates only:</strong> These figures follow general sports nutrition ranges and are not medical advice. Try new fuel in training before race day and adjust to how you feel.</p>
@@ -1760,13 +1777,21 @@
       `;
     }
 
-    // Location: ask the browser where the athlete is; fall back to Doncaster if unavailable or refused
-    const DEFAULT_LOC = { lat: -37.7885, lon: 145.1245, name: 'Doncaster, Victoria (default)' };
+    // Location: use a place the rider chose earlier, otherwise ask the browser. There is no built-in fallback place.
+    const LOC_KEY = 'fuelPlannerLocation';
     let userLoc = null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(LOC_KEY) || 'null');
+      if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number' && saved.name) userLoc = saved;
+    } catch (e) { /* storage unavailable */ }
+    window.__fuelLocation = {
+      set(loc) { userLoc = loc; try { localStorage.setItem(LOC_KEY, JSON.stringify(loc)); } catch (e) {} },
+      clear() { userLoc = null; try { localStorage.removeItem(LOC_KEY); } catch (e) {} }
+    };
     function getUserLocation() {
       if (userLoc) return Promise.resolve(userLoc);
       return new Promise((resolve) => {
-        if (!navigator.geolocation) { resolve(DEFAULT_LOC); return; }
+        if (!navigator.geolocation) { resolve(null); return; }
         navigator.geolocation.getCurrentPosition(async (pos) => {
           const lat = pos.coords.latitude, lon = pos.coords.longitude;
           let name = 'Your location';
@@ -1780,7 +1805,7 @@
           } catch (e) { /* keep generic name */ }
           userLoc = { lat, lon, name };
           resolve(userLoc);
-        }, () => resolve(DEFAULT_LOC), { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+        }, () => resolve(null), { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
       });
     }
     function setLocationLabels(name) {
@@ -1790,6 +1815,12 @@
     async function fetchLiveForecast() {
       showStatusBanner('Finding your location...');
       const loc = await getUserLocation();
+      if (!loc) {
+        showStatusBanner('Location not available. Search for a town or city.');
+        setLocationLabels('Location not set');
+        document.dispatchEvent(new CustomEvent('fuel:location-needed'));
+        return;
+      }
       setLocationLabels(loc.name);
       showStatusBanner(`Fetching latest forecast for ${loc.name}...`);
       try {
@@ -2217,7 +2248,9 @@
       const fluidComponentMl = (totalVolMl / 1000) * 25;
       const sugarComponentMl = sucroseG * 0.12;
       const rawMl = fluidComponentMl + sugarComponentMl;
-      return Math.max(4, Math.min(45, rawMl));
+      // Cap relative to the drink volume (40 ml per litre) so big batches keep scaling instead of stopping at a fixed amount
+      const maxMl = Math.max(4, (totalVolMl / 1000) * 40);
+      return Math.max(4, Math.min(maxMl, rawMl));
     }
 
     function renderLiquidTab() {
@@ -2602,6 +2635,7 @@
       if (navigator.permissions && navigator.permissions.query) {
         navigator.permissions.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') fetchLiveForecast(); }).catch(() => {});
       }
+      if (userLoc) fetchLiveForecast();
 
       // Refresh Weather Button Listeners
       const btnRefreshWeather = document.getElementById('btn-refresh-weather');
@@ -2820,7 +2854,7 @@
       const btnAddBottle = document.getElementById('btn-liq-add-bottle');
       if (btnAddBottle) {
         btnAddBottle.addEventListener('click', () => {
-          if (state.liqBottles.length < 4) {
+          if (state.liqBottles.length < 8) {
             state.liqBottles.push({ id: Date.now(), cap: 750, active: true });
             renderLiquidTab();
           }
@@ -3203,6 +3237,7 @@
       drop: S + '<path d="M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z"/></svg>',
       salt: S + '<path d="M8 3h8l1 4H7z"/><path d="M7 7h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 12h4"/></svg>',
       info: S + '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+      pin: S + '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
       refresh: S + '<path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg>'
     };
     var COND = { cool: { title: 'Cool Conditions', band: '<15\u00b0C' }, mild: { title: 'Mild Conditions', band: '15-25\u00b0C' }, hot: { title: 'Hot Conditions', band: '>25\u00b0C' } };
@@ -3218,13 +3253,16 @@
     modal.id = 'wx-modal'; modal.className = 'wxm no-print'; modal.hidden = true;
     modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'wxm-title');
     modal.innerHTML = '<div class="wxm-panel"><div class="wxm-head"><h3 id="wxm-title">Why this recommendation?</h3><button type="button" class="wxm-close" aria-label="Close">\u00d7</button></div>' +
+      '<div class="wxm-sec"><h4>Location</h4><p id="wxm-loc"></p></div>' +
       '<div class="wxm-sec"><h4>Forecast</h4><ul class="wxm-list" id="wxm-forecast"></ul></div>' +
       '<div class="wxm-sec"><h4>Ride Effort</h4><p id="wxm-effort"></p></div>' +
       '<div class="wxm-sec"><h4>Hydration Notes</h4><ul class="wxm-list wxm-bullets"><li>Drink every 15-20 min</li><li>Sodium target adjusted for conditions</li><li>Recommendations are estimates only</li></ul></div></div>';
     document.body.appendChild(modal);
     function openModal(inst, btn) {
       var d = last || {}, ul = $('wxm-forecast'); ul.innerHTML = '';
-      [d.predicted ? d.boxTemp + '\u00b0C predicted' : d.current + '\u00b0C now', d.min + '\u00b0C - ' + d.max + '\u00b0C', d.humidity + '% humidity', d.condition].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      var cnd = d.boxTemp < 15 ? 'cool' : (d.boxTemp > 25 ? 'hot' : 'mild');
+      $('wxm-loc').textContent = inst.locationName();
+      [d.predicted ? d.boxTemp + '\u00b0C predicted' : d.current + '\u00b0C now', d.min + '\u00b0C - ' + d.max + '\u00b0C', d.humidity + '% humidity', d.condition, COND[cnd].title + ' (' + COND[cnd].band + ')'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
       $('wxm-effort').textContent = inst.effortLabel();
       modalOpener = btn; modal.hidden = false; document.body.style.overflow = 'hidden'; modal.querySelector('.wxm-close').focus();
     }
@@ -3246,7 +3284,9 @@
         '<div class="wxh-top"><div class="wxh-label">Weather &amp; Hydration</div><div class="wxh-tools no-print"><span class="wxh-date"></span><button type="button" class="wxh-icon" aria-label="Update forecast" title="Update forecast">' + ICON.refresh + '</button></div></div>' +
         '<div class="wxh-card">' +
           '<div class="wxh-head"><span class="wxh-title">Forecast needed</span><span class="wxh-band"></span></div>' +
-          '<div class="wxh-empty"><p>Check the forecast to get fluid and sodium targets for your ride.</p><button type="button" class="wxh-btn wxh-check">Check Forecast</button></div>' +
+          '<div class="wxh-loc">' + ICON.pin + '<span class="wxh-locname">Location not set</span><button type="button" class="wxh-link wxh-change no-print">Change</button></div>' +
+          '<div class="wxh-find no-print" hidden><div class="wxh-findrow"><input type="text" class="wxh-q" placeholder="Town or city" aria-label="Search for a town or city" autocomplete="off"><button type="button" class="wxh-btn wxh-go">Search</button></div><div class="wxh-results"></div><div class="wxh-findmsg" aria-live="polite"></div><button type="button" class="wxh-link wxh-mine">Use my location</button></div>' +
+          '<div class="wxh-empty"><p>Check the forecast to get fluid and sodium targets for your ride.</p><button type="button" class="wxh-btn wxh-check">Check Forecast</button><button type="button" class="wxh-link wxh-alt no-print">Search for a place</button></div>' +
           '<div class="wxh-metrics"><div class="wxh-metric"><div class="wxh-mlabel">' + ICON.drop + '<span>Fluid Recommendation</span></div><div class="wxh-mval"><b class="wxh-fluid">-</b> ml/hr</div></div>' +
           '<div class="wxh-metric"><div class="wxh-mlabel">' + ICON.salt + '<span>Sodium Recommendation</span></div><div class="wxh-mval"><b class="wxh-sodium">-</b> mg/hr</div></div></div>' +
           '<div class="wxh-apply no-print"><span class="wxh-slot"></span><span class="wxh-hint">Updates sodium target only.</span></div>' +
@@ -3257,8 +3297,38 @@
       if (dateInput) { dateInput.setAttribute('aria-label', 'Ride date'); q('.wxh-date').appendChild(dateInput); }
       q('.wxh-icon').addEventListener('click', function () { refresh.click(); });
       q('.wxh-check').addEventListener('click', function () { refresh.click(); });
-      var why = q('.wxh-why'), inst = { effortLabel: function () { return effort && effort.selectedIndex >= 0 ? effort.options[effort.selectedIndex].text.replace(/\s*\u00b7\s*/g, ' ') : ''; } };
+      var why = q('.wxh-why'), inst = { locationName: function () { return loc ? loc.textContent.replace(/\s+/g, ' ').trim() : ''; }, effortLabel: function () { return effort && effort.selectedIndex >= 0 ? effort.options[effort.selectedIndex].text.replace(/\s*\u00b7\s*/g, ' ') : ''; } };
       why.addEventListener('click', function () { openModal(inst, why); });
+
+      // Place search (Open-Meteo geocoding): used when location is blocked, or to plan a ride somewhere else
+      var find = q('.wxh-find'), qin = q('.wxh-q'), results = q('.wxh-results'), fmsg = q('.wxh-findmsg');
+      function showFind(on) { find.hidden = !on; if (on) qin.focus(); }
+      q('.wxh-alt').addEventListener('click', function () { showFind(true); });
+      q('.wxh-change').addEventListener('click', function () { showFind(find.hidden); });
+      q('.wxh-mine').addEventListener('click', function () { window.__fuelLocation.clear(); results.innerHTML = ''; fmsg.textContent = ''; showFind(false); refresh.click(); });
+      function search() {
+        var term = qin.value.trim();
+        if (term.length < 2) { fmsg.textContent = 'Type at least 2 letters.'; return; }
+        fmsg.textContent = 'Searching...'; results.innerHTML = '';
+        fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(term) + '&count=5&language=en&format=json')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var list = d.results || []; fmsg.textContent = list.length ? '' : 'No places found. Try another spelling.';
+            list.forEach(function (p) {
+              var label = [p.name, p.admin1].filter(Boolean).join(', '), b = document.createElement('button');
+              b.type = 'button'; b.className = 'wxh-result'; b.textContent = label + (p.country ? ' (' + p.country + ')' : '');
+              b.addEventListener('click', function () {
+                window.__fuelLocation.set({ lat: p.latitude, lon: p.longitude, name: label, manual: true });
+                results.innerHTML = ''; qin.value = ''; fmsg.textContent = ''; inst.locNeeded = false; showFind(false); refresh.click();
+              });
+              results.appendChild(b);
+            });
+          })
+          .catch(function () { fmsg.textContent = 'Search is unavailable right now. Check your connection.'; });
+      }
+      q('.wxh-go').addEventListener('click', search);
+      qin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search(); } });
+      inst.needLocation = function () { inst.locNeeded = true; showFind(true); inst.render(); };
 
       // Original forecast fields stay in the page (hidden) because the forecast code writes to them
       var src = document.createElement('div'); src.className = 'wx-hide'; src.setAttribute('aria-hidden', 'true');
@@ -3274,10 +3344,11 @@
 
       inst.render = function () {
         var loaded = loc && !/not set/i.test(loc.textContent) && last;
-        if (!loaded) { setAttr(root, 'data-cond', 'none'); setText(q('.wxh-title'), 'Forecast needed'); setText(q('.wxh-band'), ''); return; }
+        if (!loaded) { setAttr(root, 'data-cond', 'none'); setText(q('.wxh-title'), 'Forecast needed'); setText(q('.wxh-band'), ''); setText(q('.wxh-locname'), loc ? loc.textContent.replace(/\s+/g, ' ').trim() : 'Location not set'); setText(q('.wxh-empty p'), inst.locNeeded ? 'Location not available. Search for a town or city to get a forecast.' : 'Check the forecast to get fluid and sodium targets for your ride.'); return; }
+        inst.locNeeded = false;
         var t = last.boxTemp, cond = t < 15 ? 'cool' : (t > 25 ? 'hot' : 'mild');
         setAttr(root, 'data-cond', cond);
-        setText(q('.wxh-title'), COND[cond].title); setText(q('.wxh-band'), COND[cond].band);
+        setText(q('.wxh-title'), COND[cond].title); setText(q('.wxh-band'), Math.round(t) + '\u00b0C ' + (last.predicted ? 'forecast' : 'now')); setText(q('.wxh-locname'), loc.textContent.replace(/\s+/g, ' ').trim());
         setText(q('.wxh-fluid'), String(fluidFor(cond, effort ? effort.value : 'easy'))); setText(q('.wxh-sodium'), String(last.recNaHr));
         setText(q('.wxh-summary'), last.condition + ' \u2022 ' + last.min + '\u00b0C - ' + last.max + '\u00b0C');
       };
@@ -3289,6 +3360,7 @@
 
     function renderAll() { insts.forEach(function (i) { i.render(); }); }
     document.addEventListener('fuel:weather', function (e) { last = e.detail; renderAll(); });
+    document.addEventListener('fuel:location-needed', function () { last = null; insts.forEach(function (i) { if (i.needLocation) i.needLocation(); }); });
     document.addEventListener('change', renderAll);
     var qd = false;
     new MutationObserver(function () { if (qd) return; qd = true; requestAnimationFrame(function () { qd = false; renderAll(); }); }).observe(document.body, { subtree: true, childList: true, characterData: true });

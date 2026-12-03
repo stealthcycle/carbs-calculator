@@ -580,6 +580,9 @@
     .howto-steps li { counter-increment: step; position: relative; padding: 0.1rem 0 0.1rem 2.2rem; margin: 0.7rem 0; }
     .howto-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--brand); color: #fff; font-size: 0.78rem; font-weight: 800; display: grid; place-items: center; }
     .howto-steps strong { color: var(--ink); }
+    /* ===== Mobile: tab bar sits under the title card ===== */
+    html.m header.banner { order: -2 !important; }
+    html.m nav[aria-label="Fueling Mode Tabs"] { order: -1 !important; }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
